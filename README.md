@@ -70,3 +70,12 @@ Maintain professional destinations and their display order in
 visible entries in the header, footer, About, and Contact. For Person
 structured data, use the same visible entries and include HTTPS profile URLs
 only.
+
+## Experience timeline data
+
+The approved public career history lives in `src/data/experience.ts`. Entries
+are ordered newest first, and roles within each entry are written in the
+order held. Use the month-precision values in HTML `time` elements and
+format them as month and year for readers. An `end` of `null` means the role
+is current and should be displayed as “Present.” Adjacent entries can share
+a transition month. Review any new public details before adding them.
