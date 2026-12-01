@@ -1,4 +1,6 @@
 ---
+import Link from './Link.astro';
+
 interface Props {
   variant?: 'monogram' | 'wordmark';
   /** Visible height in CSS pixels. */
@@ -24,9 +26,14 @@ const graphicStyle = {
 ---
 
 {linkToHome ? (
-  <a class="logo-link" href={base} aria-label={`${label} home`}>
+  <Link
+    variant="plain"
+    class="logo-link"
+    href={base}
+    aria-label={`${label} home`}
+  >
     <span class="logo" style={graphicStyle} aria-hidden="true" />
-  </a>
+  </Link>
 ) : (
   <span class="logo" style={graphicStyle} role="img" aria-label={label} />
 )}
