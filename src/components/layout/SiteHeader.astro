@@ -1,0 +1,43 @@
+---
+import Container from '../ui/Container.astro';
+import Logo from '../ui/Logo.astro';
+import ThemeSelector from '../ui/ThemeSelector.astro';
+import NavigationLinks from './NavigationLinks.astro';
+---
+
+<Container
+  as="header"
+  class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4"
+>
+  <Logo variant="wordmark" size={24} linkToHome />
+  <nav aria-label="Primary" class="hidden lg:block">
+    <ul class="flex flex-wrap items-center gap-1">
+      <NavigationLinks />
+    </ul>
+  </nav>
+  <details class="relative lg:hidden">
+    <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md border border-control px-3 text-sm font-medium focus-visible:outline-2 [&::-webkit-details-marker]:hidden">
+      Menu
+      <svg
+        aria-hidden="true"
+        width="14"
+        height="14"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path d="m4 6 4 4 4-4" />
+      </svg>
+    </summary>
+    <nav
+      aria-label="Primary"
+      class="absolute top-full right-0 z-10 mt-2 w-44 rounded-lg border border-divider bg-background p-2 shadow-sm"
+    >
+      <ul>
+        <NavigationLinks />
+      </ul>
+    </nav>
+  </details>
+  <ThemeSelector />
+</Container>

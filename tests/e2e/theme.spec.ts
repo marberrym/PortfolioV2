@@ -29,7 +29,13 @@ test('toggles by keyboard, persists before body parsing, and restores system pre
   await expect(system).toHaveAttribute('aria-pressed', 'true');
   await expect(body).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await page.keyboard.press('Tab');
+  await expect(
+    page.getByRole('link', { name: 'Skip to content' }),
+  ).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(home).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(header.locator('summary')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(toggle).toBeFocused();
   await expect(toggle).toHaveCSS('outline-color', 'rgb(36, 89, 184)');

@@ -55,3 +55,10 @@ Open <http://127.0.0.1:4321/>. The foundation page includes a `noindex` directiv
 The workflow uses read-only repository permissions and has no deployment job.
 An online preview requires a separate, verified Pages staging repository.
 Production publishing is reserved for the owner-approved cutover in POR-37.
+
+## Site shell
+
+Public routes render through `src/layouts/SiteLayout.astro`. It provides the
+header, theme controls, skip link, main landmark, and footer. Navigation is
+defined in `src/components/layout/NavigationLinks.astro`. The mobile menu uses
+native disclosure controls and works with JavaScript disabled.
