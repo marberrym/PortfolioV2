@@ -1,0 +1,12 @@
+---
+import Link from '../components/ui/Link.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<SiteLayout heading="Page not found">
+  <p class="text-muted mt-stack text-intro">
+    Check the address or <Link href={base}>return to the homepage</Link>.
+  </p>
+</SiteLayout>

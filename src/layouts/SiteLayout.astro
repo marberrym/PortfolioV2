@@ -1,0 +1,61 @@
+---
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import SiteHeader from '../components/layout/SiteHeader.astro';
+import Container from '../components/ui/Container.astro';
+import Link from '../components/ui/Link.astro';
+import ThemeHead from '../components/ui/ThemeHead.astro';
+import { pageTitle } from '../lib/page-title';
+import '../styles/global.css';
+
+interface Props {
+  heading?: string;
+  title?: string;
+}
+
+const { heading = 'Matthew Marberry', title } = Astro.props;
+
+// The self-hosted build prepares this stylesheet before Astro starts.
+import.meta.glob('../assets/fonts/satoshi/fonts.css', { eager: true });
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <ThemeHead />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{pageTitle(title ?? Astro.props.heading)}</title>
+    <link rel="icon" href={`${base}favicon.ico`} sizes="16x16 32x32 48x48" />
+    <link
+      rel="icon"
+      href={`${base}favicon.svg`}
+      type="image/svg+xml"
+      sizes="any"
+    />
+  </head>
+  <body class="flex min-h-screen flex-col bg-background text-foreground">
+    <Link
+      href="#main-content"
+      variant="plain"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-gutter focus:z-20 focus:rounded-md focus:bg-background focus:p-3"
+    >
+      Skip to content
+    </Link>
+    <SiteHeader />
+    <Container
+      as="main"
+      id="main-content"
+      tabindex="-1"
+      class="flex-1 py-section sm:py-section-wide"
+    >
+      <h1 class="text-display font-semibold tracking-tight sm:text-display-wide">
+        {heading}
+      </h1>
+      <slot />
+    </Container>
+    <SiteFooter />
+  </body>
+</html>
