@@ -62,3 +62,11 @@ Public routes render through `src/layouts/SiteLayout.astro`. It provides the
 header, theme controls, skip link, main landmark, and footer. Navigation is
 defined in `src/components/layout/NavigationLinks.astro`. The mobile menu uses
 native disclosure controls and works with JavaScript disabled.
+
+## Professional links
+
+Maintain professional destinations and their display order in
+`src/config/socials.ts`. The shared `SocialLinks` component renders the
+visible entries in the header, footer, About, and Contact. For Person
+structured data, use the same visible entries and include HTTPS profile URLs
+only.
