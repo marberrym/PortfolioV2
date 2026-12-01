@@ -1,0 +1,56 @@
+---
+interface Props {
+  variant?: 'monogram' | 'wordmark';
+  /** Visible height in CSS pixels. */
+  size?: number;
+  label?: string;
+  linkToHome?: boolean;
+}
+
+const {
+  variant = 'wordmark',
+  size = 32,
+  label = 'Matthew Marberry',
+  linkToHome = false,
+} = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const asset = variant === 'monogram' ? 'mm-logo.svg' : 'mm-wordmark.svg';
+const width = variant === 'monogram' ? 90 : 544.722;
+const graphicStyle = {
+  '--logo-mask': `url("${base}brand/${asset}")`,
+  inlineSize: `${(size * width) / 86}px`,
+  blockSize: `${size}px`,
+};
+---
+
+{linkToHome ? (
+  <a class="logo-link" href={base} aria-label={`${label} home`}>
+    <span class="logo" style={graphicStyle} aria-hidden="true" />
+  </a>
+) : (
+  <span class="logo" style={graphicStyle} role="img" aria-label={label} />
+)}
+
+<style>
+  .logo-link {
+    display: inline-flex;
+  }
+
+  .logo {
+    display: inline-block;
+    flex: none;
+    background-color: var(--color-logo, var(--color-text));
+    mask: var(--logo-mask) center / contain no-repeat;
+  }
+
+  @media (forced-colors: active) {
+    .logo {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+
+    .logo-link .logo {
+      background-color: LinkText;
+    }
+  }
+</style>

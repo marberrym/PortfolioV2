@@ -1,9 +1,31 @@
 @import 'tailwindcss';
 
+@theme {
+  --font-sans: 'Satoshi', sans-serif;
+  --font-brand: 'Syncopate', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --text-intro: 1.125rem;
+  --text-intro--line-height: 1.75rem;
+  --text-display: 2.25rem;
+  --text-display--line-height: 2.5rem;
+  --text-display-wide: 3.75rem;
+  --text-display-wide--line-height: 1;
+
+  --spacing-stack: 1rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-gutter-wide: 2.5rem;
+  --spacing-section: 5rem;
+  --spacing-section-wide: 7rem;
+}
+
 @theme inline {
   --color-background: var(--color-bg);
   --color-foreground: var(--color-text);
   --color-muted: var(--color-text-muted);
+  --color-action: var(--color-accent);
+  --color-action-text: var(--color-on-accent);
+  --color-control: var(--color-control-border);
 }
 
 :root {
@@ -18,9 +40,13 @@
   --color-text: light-dark(var(--brand-obsidian), var(--brand-platinum));
   --color-text-muted: light-dark(#475569, var(--brand-steel));
   --color-accent: light-dark(#2459b8, var(--brand-electric-blue));
+  --color-on-accent: light-dark(#fff, var(--brand-obsidian));
+  --color-control-border: #64748b;
+  --color-focus: var(--color-accent);
+  --color-logo: var(--color-text);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }

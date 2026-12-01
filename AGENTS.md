@@ -65,6 +65,7 @@ src/
   lib/                   # Small reusable utilities
   assets/                # Optimized source images and brand assets
 public/
+  brand/                  # Public monogram and wordmark SVG variants
   favicon.svg
   resume/                # Approved public résumé only
   CNAME                  # If required by the chosen Pages configuration
@@ -139,10 +140,17 @@ The following is an initial implementation baseline, subject to contrast testing
 
 Map Tailwind utilities to semantic tokens using the configuration mechanism supported by the installed Tailwind version. Validate all foreground/background combinations, interactive states, and focus indicators in both themes. Do not assume a palette alone guarantees WCAG compliance.
 
+### Typography
+
+- Brand wordmark: Syncopate Bold (700), converted to SVG outlines.
+- Website headings and body: Satoshi.
+- Technical and code content: JetBrains Mono.
+
+See [Brand assets and typography](docs/brand.md) for asset usage, provenance, and licensing.
+
 ### Design language
 
 - Strong typographic hierarchy, confident headlines, readable body copy, and generous whitespace.
-- Use a modern sans-serif for prose and a restrained monospace for code, labels, and technical diagrams. Suggested candidates: Geist or Inter, paired with Geist Mono or JetBrains Mono; final font selection and licensing require review.
 - Use a consistent spacing scale, responsive content widths, restrained borders, and purposeful cards. Let important content breathe.
 - Prefer subtle transitions and purposeful motion. Respect `prefers-reduced-motion` and avoid scroll hijacking or animated effects that obstruct content.
 - Default to the user's system color preference, allow explicit light/dark selection, persist it locally, and avoid theme flashes where practical.
