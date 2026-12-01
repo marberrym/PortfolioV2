@@ -3,7 +3,7 @@
     const key = 'portfolio-theme';
     const root = document.documentElement;
 
-1    // Apply the stored preference while the document head is still parsing.
+    // Apply the stored preference while the document head is still parsing.
     try {
       const saved = localStorage.getItem(key);
       if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
