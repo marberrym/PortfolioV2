@@ -1,9 +1,11 @@
 ---
 import Container from '../ui/Container.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
 ---
 
 <footer class="border-t border-divider">
-  <Container class="py-6 text-sm text-muted">
+  <Container class="flex flex-wrap items-center justify-between gap-2 py-6 text-sm text-muted">
     <p>Matthew Marberry</p>
+    <SocialLinks compact />
   </Container>
 </footer>

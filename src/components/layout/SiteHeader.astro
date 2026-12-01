@@ -1,6 +1,7 @@
 ---
 import Container from '../ui/Container.astro';
 import Logo from '../ui/Logo.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
 import ThemeSelector from '../ui/ThemeSelector.astro';
 import NavigationLinks from './NavigationLinks.astro';
 ---
@@ -37,7 +38,11 @@ import NavigationLinks from './NavigationLinks.astro';
       <ul>
         <NavigationLinks />
       </ul>
+      <SocialLinks compact class="mt-1 border-t border-divider pt-1" />
     </nav>
   </details>
-  <ThemeSelector />
+  <div class="flex flex-wrap items-center gap-2">
+    <ThemeSelector />
+    <SocialLinks compact class="hidden lg:flex" />
+  </div>
 </Container>

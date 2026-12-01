@@ -32,14 +32,14 @@ interaction states when their controls are implemented.
 
 ## Theme preference
 
-The sun/moon switch toggles the current page between Light and Dark. The
-separate Use system action restores the browser preference, including changes
-made while a page is open. The controls use a static Astro render of the
+The sun/moon switch toggles between Light and Dark. Before an explicit choice,
+the site follows the browser preference, including changes made while a page
+is open. The switch uses a static Astro render of the
 [shadcn/ui Button pattern](https://ui.shadcn.com/docs/components/button).
 
 Explicit choices are stored on the current origin and applied by the inline
 head script before the page renders. With storage blocked, choices still work
-for the current page. With JavaScript disabled, the controls stay hidden and
+for the current page. With JavaScript disabled, the switch stays hidden and
 CSS follows the system preference. Theme changes use no motion.
 
 ## Typeface distribution

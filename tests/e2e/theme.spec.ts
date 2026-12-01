@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('toggles by keyboard, persists before body parsing, and restores system preference', async ({
+test('follows the system until a keyboard choice persists before body parsing', async ({
   page,
 }) => {
   const errors: Error[] = [];
@@ -20,14 +20,17 @@ test('toggles by keyboard, persists before body parsing, and restores system pre
   expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBe(
     320,
   );
-  const system = page.getByRole('button', { name: 'Use system' });
   const track = toggle.locator('[aria-hidden="true"]').first();
   const html = page.locator('html');
   const body = page.locator('body');
 
   await expect(toggle).not.toBeChecked();
-  await expect(system).toHaveAttribute('aria-pressed', 'true');
   await expect(body).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(toggle).toBeChecked();
+  await expect(body).toHaveCSS('background-color', 'rgb(11, 15, 20)');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(toggle).not.toBeChecked();
   await page.keyboard.press('Tab');
   await expect(
     page.getByRole('link', { name: 'Skip to content' }),
@@ -42,7 +45,6 @@ test('toggles by keyboard, persists before body parsing, and restores system pre
   await expect(track).toHaveCSS('border-top-color', 'rgb(100, 116, 139)');
   await page.keyboard.press('Space');
   await expect(toggle).toBeChecked();
-  await expect(system).toHaveAttribute('aria-pressed', 'false');
   await expect(html).toHaveAttribute('data-theme', 'dark');
   await expect(body).toHaveCSS('background-color', 'rgb(11, 15, 20)');
   await expect(toggle).toHaveCSS('outline-color', 'rgb(91, 141, 239)');
@@ -72,15 +74,7 @@ test('toggles by keyboard, persists before body parsing, and restores system pre
   await expect(body).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await page.reload();
   await expect(toggle).not.toBeChecked();
-  await system.click();
-  await expect(system).toHaveAttribute('aria-pressed', 'true');
-  await expect(toggle).toBeChecked();
-  await expect(body).toHaveCSS('background-color', 'rgb(11, 15, 20)');
-  await page.emulateMedia({ colorScheme: 'light' });
-  await expect(toggle).not.toBeChecked();
   await expect(body).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-  await page.reload();
-  await expect(system).toHaveAttribute('aria-pressed', 'true');
   expect(errors).toEqual([]);
 });
 
