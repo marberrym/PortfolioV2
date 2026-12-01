@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  as?: 'div' | 'header' | 'main' | 'footer' | 'section';
+}
+
+const { as: Element = 'div', class: className, ...attributes } = Astro.props;
+---
+
+<Element
+  {...attributes}
+  class:list={[
+    'mx-auto w-full max-w-5xl px-gutter sm:px-gutter-wide',
+    className,
+  ]}
+>
+  <slot />
+</Element>

@@ -21,11 +21,13 @@
 
 @theme inline {
   --color-background: var(--color-bg);
+  --color-panel: var(--color-surface);
   --color-foreground: var(--color-text);
   --color-muted: var(--color-text-muted);
   --color-action: var(--color-accent);
   --color-action-text: var(--color-on-accent);
   --color-control: var(--color-control-border);
+  --color-divider: var(--color-border);
 }
 
 :root {
@@ -42,6 +44,7 @@
   --color-accent: light-dark(#2459b8, var(--brand-electric-blue));
   --color-on-accent: light-dark(#fff, var(--brand-obsidian));
   --color-control-border: #64748b;
+  --color-border: light-dark(#cbd5e1, #344152);
   --color-focus: var(--color-accent);
   --color-logo: var(--color-text);
 }

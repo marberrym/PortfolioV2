@@ -61,3 +61,15 @@ build used by pull-request CI for its downloadable preview, where the
 sans-serif fallback applies. Keep the self-hosted output out of downloadable
 CI previews.
 [Fontshare Satoshi](https://www.fontshare.com/fonts/satoshi)
+
+## UI primitives
+
+Use `Button` for actions and `Link` for navigation. Button variants are
+`primary`, `outline`, and `ghost`. Text links are underlined, and the
+`plain` link variant is available for artwork such as the home wordmark.
+Both use the global focus ring.
+
+Use `Container` for shared page widths and responsive gutters.
+`SectionHeading` renders an h2 or h3 according to the surrounding hierarchy
+and accepts an optional description. `Card` provides a surface for an
+article or generic group. `Tag` labels content with an inline span.
