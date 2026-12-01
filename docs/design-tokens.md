@@ -36,6 +36,16 @@ Use Syncopate Bold for the outlined wordmark, Satoshi for headings and body,
 and JetBrains Mono for technical content. The two local Satoshi WOFF2 files
 matched the official Fontshare download byte for byte. Its bundled ITF Free Font
 License permits self-hosting for the licensee’s own site and restricts
-redistribution. Keep the binaries out of public Git history. The public build
-uses the sans-serif fallback until a licensed delivery path is configured.
+redistribution. Keep the binaries out of public Git history.
+
+Use `pnpm build:pages` to build for the portfolio’s own site. It fetches the
+official upright and italic WOFF2 files from Fontshare, checks their SHA-256
+digests, and prepares local `@font-face` rules before Astro runs. The browser
+loads the fonts from the built site. For local development with Satoshi, run
+`pnpm fonts:prepare` before starting Astro.
+
+A fresh checkout can run `pnpm build` without fetching Satoshi. This is the
+build used by pull-request CI for its downloadable preview, where the
+sans-serif fallback applies. Keep the self-hosted output out of downloadable
+CI previews.
 [Fontshare Satoshi](https://www.fontshare.com/fonts/satoshi)

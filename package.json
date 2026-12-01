@@ -11,6 +11,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:pages": "pnpm fonts:prepare && pnpm build",
+    "fonts:prepare": "node scripts/prepare-satoshi.mjs",
     "preview": "astro preview",
     "lint": "eslint . --max-warnings 0",
     "format:check": "prettier --check .",
