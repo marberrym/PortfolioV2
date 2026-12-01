@@ -28,6 +28,18 @@ monogram where horizontal space is limited.
 pixels. It uses the theme's logo or primary text color and the system foreground
 colors in forced-colors mode.
 
+## Favicons and raster exports
+
+The site links to the [scalable favicon](../public/favicon.svg) and an
+[ICO fallback](../public/favicon.ico) with 16, 32, and 48 px frames. The
+favicon uses the approved monogram in Platinum on an Obsidian tile with a
+Steel outline for visibility on light and dark browser chrome.
+
+The [brand directory](../public/brand/) also includes transparent PNGs in
+both light- and dark-mode colors. The monograms are 512 px wide, and the
+wordmarks are 1200 px wide. Keep the SVGs as the source for future exports.
+The PNGs preserve the source proportions and use lossless compression.
+
 ## Provenance and approval
 
 - The installed Syncopate package includes the Apache 2.0 license. The artwork
@@ -40,5 +52,5 @@ colors in forced-colors mode.
   redistribution. Keep the binaries out of public Git history. [Fontshare Satoshi](https://www.fontshare.com/fonts/satoshi)
 - Matthew confirmed that the MM monogram geometry was AI-generated and approved
   including it and the derived wordmark in the public repository. The wordmark
-  preserves the existing SVG path. This records provenance and publication
-  approval for the PR. Visual sign-off on the final lockup remains open.
+  preserves the existing SVG path. Matthew approved the final monogram and
+  wordmark after reviewing the visual approval sheet.
