@@ -1,6 +1,8 @@
 ---
 import { pageTitle } from '../lib/page-title';
 import '../styles/global.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <!doctype html>
@@ -10,6 +12,13 @@ import '../styles/global.css';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>{pageTitle()}</title>
+    <link rel="icon" href={`${base}favicon.ico`} sizes="16x16 32x32 48x48" />
+    <link
+      rel="icon"
+      href={`${base}favicon.svg`}
+      type="image/svg+xml"
+      sizes="any"
+    />
   </head>
   <body class="bg-background text-foreground">
     <main class="mx-auto max-w-5xl px-gutter py-section sm:px-gutter-wide sm:py-section-wide">

@@ -33,3 +33,27 @@ test('serves meaningful HTML and responsive light and dark styles', async ({
     'rgb(11, 15, 20)',
   );
 });
+
+test('advertises and serves both favicon formats', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/');
+
+  const icons = [
+    { type: 'image/svg+xml', sizes: 'any', filename: 'favicon.svg' },
+    { sizes: '16x16 32x32 48x48', filename: 'favicon.ico' },
+  ];
+
+  for (const { type, sizes, filename } of icons) {
+    const link = page.locator(`link[rel="icon"][sizes="${sizes}"]`);
+    const href = await link.getAttribute('href');
+    const url = new URL(href ?? '', page.url());
+    expect(url.pathname.split('/').at(-1)).toBe(filename);
+    const response = await request.get(url.href);
+    expect(response.ok()).toBe(true);
+    if (type) {
+      expect(response.headers()['content-type']).toContain(type);
+    }
+  }
+});
