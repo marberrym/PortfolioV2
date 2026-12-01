@@ -1,0 +1,59 @@
+<script is:inline>
+  (() => {
+    const key = 'portfolio-theme';
+    const root = document.documentElement;
+
+    function applyTheme(choice) {
+      if (choice === 'light' || choice === 'dark') {
+        root.dataset.theme = choice;
+      } else {
+        delete root.dataset.theme;
+      }
+    }
+
+    // Apply the stored preference while the document head is still parsing.
+    try {
+      applyTheme(localStorage.getItem(key));
+    } catch {
+      // The CSS color scheme follows the system when storage is unavailable.
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const picker = document.querySelector('[data-theme-picker]');
+      const toggle = picker?.querySelector('[role="switch"]');
+      const reset = picker?.querySelector('[data-theme-system]');
+      if (!toggle || !reset) return;
+
+      const system = window.matchMedia('(prefers-color-scheme: dark)');
+      const isDark = () =>
+        root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+
+      function syncControls() {
+        toggle.setAttribute('aria-checked', String(isDark()));
+        reset.setAttribute('aria-pressed', String(!root.dataset.theme));
+      }
+
+      function chooseTheme(choice) {
+        applyTheme(choice);
+        syncControls();
+        try {
+          if (choice === 'system') {
+            localStorage.removeItem(key);
+          } else {
+            localStorage.setItem(key, choice);
+          }
+        } catch {
+          // The current page can still honor the selection.
+        }
+      }
+
+      toggle.addEventListener('click', () =>
+        chooseTheme(isDark() ? 'light' : 'dark'),
+      );
+      reset.addEventListener('click', () => chooseTheme('system'));
+      system.addEventListener('change', syncControls);
+      syncControls();
+      picker.hidden = false;
+    });
+  })();
+</script>

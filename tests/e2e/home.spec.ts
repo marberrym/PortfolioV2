@@ -15,6 +15,9 @@ test('serves meaningful HTML and responsive light and dark styles', async ({
     name: 'Matthew Marberry',
   });
   await expect(heading).toBeVisible();
+  await expect(
+    page.getByRole('switch', { name: 'Dark mode', includeHidden: true }),
+  ).toBeHidden();
   await expect(heading).toHaveCSS('font-size', '36px');
   await expect(page.locator('body')).toHaveCSS(
     'background-color',
