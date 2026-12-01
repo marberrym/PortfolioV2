@@ -30,6 +30,18 @@ ratio across the page background and elevated surface in its theme.
 The checked text pairs exceed 4.5:1 and non-text pairs exceed 3:1. Verify
 interaction states when their controls are implemented.
 
+## Theme preference
+
+The sun/moon switch toggles the current page between Light and Dark. The
+separate Use system action restores the browser preference, including changes
+made while a page is open. The controls use a static Astro render of the
+[shadcn/ui Button pattern](https://ui.shadcn.com/docs/components/button).
+
+Explicit choices are stored on the current origin and applied by the inline
+head script before the page renders. With storage blocked, choices still work
+for the current page. With JavaScript disabled, the controls stay hidden and
+CSS follows the system preference. Theme changes use no motion.
+
 ## Typeface distribution
 
 Use Syncopate Bold for the outlined wordmark, Satoshi for headings and body,

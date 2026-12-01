@@ -1,0 +1,53 @@
+---
+import { Button } from './Button';
+---
+
+<div data-theme-picker hidden>
+  <div class="flex flex-wrap items-center gap-2">
+    <Button
+      role="switch"
+      aria-label="Dark mode"
+      aria-checked="false"
+      className="group cursor-pointer rounded-full px-0"
+    >
+      <span
+        class="inline-flex gap-0.5 rounded-full border border-control bg-background p-0.5"
+        aria-hidden="true"
+      >
+        <span class="grid size-7 place-items-center rounded-full bg-action text-action-text group-aria-checked:bg-transparent group-aria-checked:text-foreground">
+          <svg
+            class="size-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+          </svg>
+        </span>
+        <span class="grid size-7 place-items-center rounded-full group-aria-checked:bg-action group-aria-checked:text-action-text">
+          <svg
+            class="size-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 15.2A8 8 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path>
+          </svg>
+        </span>
+      </span>
+    </Button>
+    <Button
+      data-theme-system
+      aria-pressed="true"
+      className="cursor-pointer underline-offset-4 hover:underline aria-pressed:underline"
+    >
+      Use system
+    </Button>
+  </div>
+</div>
