@@ -1,2 +1,57 @@
-# PortfolioV2
-Updated Portfolio Website
+# Portfolio V2
+
+Matthew Marberry’s engineering portfolio. Astro builds a static site, with React
+available for interactive islands. Local development requires Node.js 24 LTS
+(24.12.0 or later within 24.x) and pnpm 10.34.9, pinned in `package.json`.
+
+```sh
+corepack enable
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm build
+pnpm preview
+```
+
+The build writes deployable files to `dist/`.
+
+## Repository layout
+
+- `src/pages/` contains file-based Astro routes.
+- `src/styles/` contains the global Tailwind entry point and semantic color tokens.
+- `src/lib/` contains shared TypeScript logic.
+- `tests/` contains Vitest unit tests and Playwright browser smoke tests.
+
+Keep changes focused and reference the associated POR issue. Follow [AGENTS.md](AGENTS.md)
+for architecture, content review, and release requirements. Keep credentials, employer
+records, and the private evidence archive out of the repository and build inputs.
+Use only approved public material in previews. Production hosting and domain changes
+require owner approval.
+
+## Local checks
+
+```sh
+pnpm lint
+pnpm format:check
+pnpm typecheck
+pnpm test
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
+
+The browser test builds the static output and serves it on localhost. On a fresh
+Linux CI runner, use `pnpm exec playwright install --with-deps chromium`.
+
+## Preview and release
+
+Pull requests run the quality gates and upload the tested `dist/` output as
+`portfolio-static-preview` for seven days. To review it, download and extract the
+artifact from the successful Actions run, then serve its directory on loopback.
+
+```sh
+python3 -m http.server 4321 --bind 127.0.0.1 --directory portfolio-static-preview
+```
+
+Open <http://127.0.0.1:4321/>. The foundation page includes a `noindex` directive.
+The workflow uses read-only repository permissions and has no deployment job.
+An online preview requires a separate, verified Pages staging repository.
+Production publishing is reserved for the owner-approved cutover in POR-37.

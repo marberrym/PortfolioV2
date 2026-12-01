@@ -1,0 +1,11 @@
+.astro/
+.agents/
+.aws/
+.codex/
+.idea/
+dist/
+coverage/
+playwright-report/
+test-results/
+pnpm-lock.yaml
+AGENTS.md
