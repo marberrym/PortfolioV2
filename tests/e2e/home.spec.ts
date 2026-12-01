@@ -12,9 +12,27 @@ test('serves meaningful HTML and responsive light and dark styles', async ({
   await expect(page).toHaveTitle('Matthew Marberry | Portfolio V2');
   const heading = page.getByRole('heading', {
     level: 1,
-    name: 'Matthew Marberry',
+    name: 'Making complex systems safer to change.',
   });
   await expect(heading).toBeVisible();
+  const main = page.getByRole('main');
+  await expect(main.getByText('Matthew Marberry')).toBeVisible();
+  await expect(
+    main.getByText(
+      'I’m a Senior Software Engineer based in the Atlanta area.',
+      { exact: false },
+    ),
+  ).toBeVisible();
+  await expect(
+    main.getByRole('link', { name: 'Get in touch' }),
+  ).toHaveAttribute('href', '/contact/');
+  await expect(main.getByRole('link', { name: 'View GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/marberrym',
+  );
+  expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBe(
+    375,
+  );
   await expect(
     page.getByRole('switch', { name: 'Dark mode', includeHidden: true }),
   ).toBeHidden();
