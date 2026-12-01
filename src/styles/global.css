@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-text);
+  --color-muted: var(--color-text-muted);
+}
+
+:root {
+  color-scheme: light dark;
+  --brand-obsidian: #0b0f14;
+  --brand-graphite: #1c2530;
+  --brand-steel: #98a2b3;
+  --brand-platinum: #f1f5f9;
+  --brand-electric-blue: #5b8def;
+  --color-bg: light-dark(#fff, var(--brand-obsidian));
+  --color-surface: light-dark(var(--brand-platinum), var(--brand-graphite));
+  --color-text: light-dark(var(--brand-obsidian), var(--brand-platinum));
+  --color-text-muted: light-dark(#475569, var(--brand-steel));
+  --color-accent: light-dark(#2459b8, var(--brand-electric-blue));
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
