@@ -9,7 +9,7 @@ test('serves meaningful HTML and responsive light and dark styles', async ({
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   const response = await page.goto('/');
   expect(response?.status()).toBe(200);
-  await expect(page).toHaveTitle('Matthew Marberry | Portfolio V2');
+  await expect(page).toHaveTitle('Matthew Marberry | Senior Software Engineer');
   const heading = page.getByRole('heading', {
     level: 1,
     name: 'Making complex systems safer to change.',

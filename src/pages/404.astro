@@ -5,7 +5,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
-<SiteLayout heading="Page not found">
+<SiteLayout heading="Page not found" noindex>
   <p class="text-muted mt-stack text-intro">
     Check the address or <Link href={base}>return to the homepage</Link>.
   </p>

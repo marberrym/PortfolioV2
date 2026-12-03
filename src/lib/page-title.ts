@@ -1,5 +1,7 @@
-const siteTitle = 'Matthew Marberry | Portfolio V2';
+import { profile } from '../data/profile';
 
-export function pageTitle(section?: string): string {
-  return section ? `${section} | ${siteTitle}` : siteTitle;
+export function pageTitle(section?: string) {
+  return section
+    ? `${section} | ${profile.name}`
+    : `${profile.name} | ${profile.jobTitle}`;
 }

@@ -1,0 +1,73 @@
+---
+import { getVisibleSocialLinks } from '../../config/socials';
+import { profile } from '../../data/profile';
+import { pageTitle } from '../../lib/page-title';
+import {
+  canonicalUrl,
+  getRoutePath,
+  isIndexableBuild,
+  pages,
+} from '../../lib/seo';
+
+interface Props {
+  title?: string;
+  description?: string;
+  publishedAt?: string;
+  noindex?: boolean;
+}
+
+const { title, description, publishedAt, noindex } = Astro.props;
+const route = getRoutePath(Astro.url.pathname, import.meta.env.BASE_URL);
+const page = pages[route];
+const summary = description ?? page?.description;
+const canonical =
+  summary && !noindex ? canonicalUrl(route, Astro.site) : undefined;
+const image = canonicalUrl('/brand/social-preview.png', Astro.site);
+const fullTitle = pageTitle(title);
+const person =
+  route === '/' && canonical
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: profile.name,
+        url: canonical,
+        jobTitle: profile.jobTitle,
+        sameAs: getVisibleSocialLinks()
+          .filter(({ icon }) => icon !== 'email')
+          .map(({ href }) => href),
+      }
+    : undefined;
+---
+
+<title>{fullTitle}</title>
+{(!isIndexableBuild() || noindex || page?.noindex || !canonical) && (
+  <meta name="robots" content="noindex" />
+)}
+{summary && <meta name="description" content={summary} />}
+{canonical && (
+  <>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={publishedAt ? 'article' : 'website'} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={summary} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Matthew Marberry Engineering Portfolio wordmark"
+    />
+    {publishedAt && (
+      <meta property="article:published_time" content={publishedAt} />
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
+  </>
+)}
+{person && (
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(person).replaceAll('<', '\\u003c')}
+  />
+)}
