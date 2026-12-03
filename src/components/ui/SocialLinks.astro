@@ -4,12 +4,14 @@ import Link from './Link.astro';
 
 interface Props {
   compact?: boolean;
+  variant?: 'text' | 'button';
   label?: string;
   class?: string;
 }
 
 const {
   compact = false,
+  variant = 'text',
   label = 'Professional links',
   class: className,
 } = Astro.props;
@@ -28,17 +30,26 @@ const iconPaths: Record<SocialIcon, string> = {
   <ul
     aria-label={label}
     class:list={[
-      'flex flex-wrap items-center gap-1',
+      'flex flex-wrap items-center',
+      !compact && variant === 'button' ? 'gap-3' : 'gap-1',
       compact && 'lg:gap-0.5',
       className,
     ]}
   >
+    <slot />
     {links.map(({ href, label: linkLabel, icon }) => (
       <li>
         <Link
           href={href}
-          variant="plain"
-          class={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md text-sm font-medium text-action hover:bg-panel ${compact ? 'min-w-11 lg:min-h-8 lg:min-w-8' : 'px-3 underline underline-offset-4 lg:min-h-8 lg:px-2'}`}
+          variant={!compact && variant === 'button' ? 'button' : 'plain'}
+          class:list={[
+            (compact || variant === 'text') &&
+              'inline-flex min-h-11 items-center justify-center gap-2 rounded-md text-sm font-medium text-action hover:bg-panel',
+            compact && 'min-w-11 lg:min-h-8 lg:min-w-8',
+            !compact &&
+              variant === 'text' &&
+              'px-3 underline underline-offset-4 lg:min-h-8 lg:px-2',
+          ]}
         >
           <svg
             aria-hidden="true"
