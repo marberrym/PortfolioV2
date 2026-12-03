@@ -47,16 +47,18 @@ const github = getVisibleSocialLinks().find(({ icon }) => icon === 'github');
       )}
     </div>
   </div>
-  <Image
-    src={portrait}
-    alt={`Portrait of ${profile.name}`}
-    width={384}
-    widths={[216, 288, 384, 576, 768, 1152]}
-    sizes="(min-width: 64rem) 284px, (min-width: 48rem) calc(30vw - 1.5rem), (min-width: 27rem) 384px, calc(100vw - 3rem)"
-    format="webp"
-    loading="eager"
-    class="aspect-square w-full max-w-sm rounded-md border border-divider object-cover md:max-w-none"
-  />
+  <div class="portrait-frame overflow-hidden w-full max-w-sm rounded-md border border-divider md:max-w-none">
+    <Image
+      src={portrait}
+      alt={`Portrait of ${profile.name}`}
+      width={384}
+      widths={[216, 288, 384, 576, 768, 1152]}
+      sizes="(min-width: 64rem) 284px, (min-width: 48rem) calc(30vw - 1.5rem), (min-width: 27rem) 384px, calc(100vw - 3rem)"
+      format="webp"
+      loading="eager"
+      class="aspect-square w-full object-cover"
+    />
+  </div>
 </section>
 
 <style>
