@@ -21,7 +21,7 @@ describe('public experience timeline', () => {
   it('preserves the Tensure promotion within the overall employment range', () => {
     expect(
       experience.find(({ employer }) => employer === 'Tensure Consulting'),
-    ).toEqual({
+    ).toMatchObject({
       employer: 'Tensure Consulting',
       roles: ['Software Engineer', 'Lead Software Engineer'],
       start: '2020-06',

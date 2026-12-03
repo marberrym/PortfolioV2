@@ -1,0 +1,48 @@
+---
+import { experience, type ExperienceEntry } from '../../data/experience';
+import Card from '../ui/Card.astro';
+
+const monthFormatter = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+function formatMonth(month: ExperienceEntry['start']) {
+  return monthFormatter.format(new Date(`${month}-01T00:00:00Z`));
+}
+---
+
+<ol
+  role="list"
+  aria-label="Software engineering experience, most recent first"
+  class="mt-8 max-w-4xl space-y-5 border-s border-divider"
+>
+  {experience.map(({ employer, roles, description, start, end }) => (
+    <li class="relative grid gap-3 ps-5 before:absolute before:start-[-5px] before:top-2 before:size-2.5 before:rounded-full before:bg-action before:content-[''] sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-5 sm:ps-8">
+      <p class="pt-1 text-sm font-medium text-muted sm:pt-2">
+        <time datetime={start}>{formatMonth(start)}</time>
+        <span aria-hidden="true"> – </span>
+        <span class="sr-only"> to </span>
+        {end ? (
+          <time datetime={end}>{formatMonth(end)}</time>
+        ) : (
+          <span>Present</span>
+        )}
+      </p>
+      <Card>
+        <h2 class="text-xl font-semibold">{employer}</h2>
+        {roles.length > 1 ? (
+          <ol class="mt-2 list-decimal space-y-1 ps-5 text-muted">
+            {roles.map((role) => (
+              <li>{role}</li>
+            ))}
+          </ol>
+        ) : (
+          <p class="mt-2 text-muted">{roles[0]}</p>
+        )}
+        <p class="mt-4 max-w-prose text-foreground">{description}</p>
+      </Card>
+    </li>
+  ))}
+</ol>
