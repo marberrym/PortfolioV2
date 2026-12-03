@@ -73,6 +73,7 @@ test('orders case studies by work period and shows the latest three on Home', as
   const knownOrder = [
     '/work/consent-audit/',
     '/work/data-integrity-incident/',
+    '/work/multi-channel-subscription-architecture/',
     '/work/ai-assisted-data-intelligence/',
   ];
   expect(
