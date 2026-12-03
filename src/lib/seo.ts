@@ -2,7 +2,6 @@ import { profile } from '../data/profile';
 
 interface PageMetadata {
   description: string;
-  noindex?: boolean;
 }
 
 export const pages: Readonly<Record<string, PageMetadata | undefined>> = {
@@ -26,8 +25,8 @@ export const pages: Readonly<Record<string, PageMetadata | undefined>> = {
       'Contact Matthew Marberry by email or LinkedIn, browse his GitHub, or download his résumé.',
   },
   '/projects/': {
-    description: 'Find Matthew Marberry’s independent software projects.',
-    noindex: true,
+    description:
+      'Explore Matthew Marberry’s independent projects, including Stratyra and the source code behind this Astro portfolio.',
   },
 };
 

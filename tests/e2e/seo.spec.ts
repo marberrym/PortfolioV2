@@ -80,7 +80,8 @@ test('lists canonical published URLs in the sitemap without promoting it in prev
   const xml = await sitemap.text();
   expect(xml).toContain(`<loc>${origin}/</loc>`);
   expect(xml).toContain(`<loc>${origin}${study}</loc>`);
-  expect(xml).not.toMatch(/localhost|projects\/|404\.html/);
+  expect(xml).toContain(`<loc>${origin}/projects/</loc>`);
+  expect(xml).not.toMatch(/localhost|404\.html/);
   const robots = await request.get('/robots.txt');
   expect(robots.ok()).toBe(true);
   const text = await robots.text();
