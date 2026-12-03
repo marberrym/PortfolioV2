@@ -10,15 +10,47 @@ const studies = await getPublishedCaseStudies();
 
 <SiteLayout heading="Work">
   {studies.length > 0 ? (
-    <ul class="mt-6 grid gap-stack sm:grid-cols-2">
+    <ul class="mt-6 grid gap-stack">
       {studies.map(({ id, data }) => (
         <li>
-          <Card class="h-full">
-            <h2 class="text-xl font-semibold">
-              <Link href={`${base}work/${id}/`}>{data.title}</Link>
-            </h2>
-            <p class="mt-2 text-muted">{data.description}</p>
-          </Card>
+          <Link
+            href={`${base}work/${id}/`}
+            variant="plain"
+            aria-labelledby={`study-title-${id}`}
+            aria-describedby={`study-description-${id}`}
+            class="group block rounded-lg"
+          >
+            <Card class="flex items-start gap-3 group-hover:border-action group-focus-visible:border-action">
+              <span class="grid size-9 shrink-0 place-items-center rounded-md bg-background text-action">
+                <svg
+                  aria-hidden="true"
+                  class="size-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 13h8m-8 4h6" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <h2
+                  id={`study-title-${id}`}
+                  class="text-xl font-semibold group-hover:text-action group-focus-visible:text-action"
+                >
+                  {data.title}
+                </h2>
+                <p
+                  id={`study-description-${id}`}
+                  class="mt-2 max-w-prose text-muted"
+                >
+                  {data.description}
+                </p>
+              </div>
+            </Card>
+          </Link>
         </li>
       ))}
     </ul>

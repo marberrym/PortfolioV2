@@ -1,0 +1,33 @@
+---
+title: 'Making consent changes auditable in a legacy platform'
+description: 'I led the legacy-platform work in a cross-team effort to make consent changes auditable. The design focused on keeping a change and its audit record consistent, with validation built into the rollout plan.'
+date: '2026-12-02'
+tags: ['Architecture', 'Data integrity', 'Reliability']
+status: published
+---
+
+## Problem and constraints
+
+A consent change has two jobs. It updates the current state, and it leaves a history someone can use to understand what changed later. If the state updates but the history is missing, the application can report the current setting without being able to explain how it got there. In a legacy platform with several ways to change consent, the audit behavior had to be consistent regardless of which path a change took.
+
+## Ownership
+
+I led the design and implementation within the legacy platform. I wrote up the design for review, revised it based on architectural feedback, and planned how to validate and introduce the change. The wider consent initiative was a cross-team effort.
+
+## Decisions and tradeoffs
+
+I treated consistency between the state change and its audit record as a design requirement. A separate best-effort recording step would leave room for one side to succeed and the other to fail. The work also had to account for the existing paths into the platform, because covering the main path alone would leave gaps in the audit history.
+
+Architectural review changed part of my original design. I incorporated that feedback and carried the revised approach through implementation.
+
+## Testing and rollout
+
+I used pre-production testing to check that the existing consent paths produced the expected audit behavior. I planned a staged rollout and the monitoring to go with it, so the team could evaluate behavior before expanding exposure.
+
+## Impact
+
+The legacy platform gained consistent audit coverage across the consent paths in scope. The work established a foundation for reconstructing changes from audit history and gave the team a way to validate that behavior before a broader rollout.
+
+## Retrospective
+
+I’d start with the same question on a similar project. What evidence must remain when a change succeeds? That question makes it easier to evaluate consistency, test coverage, and rollout readiness against the same requirement.
