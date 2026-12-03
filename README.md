@@ -81,3 +81,15 @@ order held. Use the month-precision values in HTML `time` elements and
 format them as month and year for readers. An `end` of `null` means the role
 is current and should be displayed as “Present.” Adjacent entries can share
 a transition month. Review any new public details before adding them.
+
+## Search indexing
+
+Preview and CI builds emit `noindex` by default. The preview robots file allows
+crawlers to read that directive and omits the sitemap hint. The sitemap lists
+canonical URLs for the approved production routes and published case studies.
+The unfinished Projects route and the 404 page are excluded.
+
+After production cutover is authorized, set `PORTFOLIO_INDEXABLE=1` for the
+production build, using the root base path. Subpath builds retain `noindex`
+even with that flag. Verify production canonicals, the public social image,
+`robots.txt`, and `sitemap.xml` before submitting the sitemap in Search Console.

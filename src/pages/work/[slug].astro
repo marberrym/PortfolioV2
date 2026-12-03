@@ -27,7 +27,7 @@ const dateLabel = new Intl.DateTimeFormat('en', {
 }).format(new Date(date));
 ---
 
-<SiteLayout heading={title}>
+<SiteLayout heading={title} {description} publishedAt={date}>
   <article aria-label={title} class="mt-stack max-w-prose">
     <p class="text-intro text-muted">{description}</p>
     <p class="mt-stack text-sm text-muted">
