@@ -20,7 +20,7 @@ test('shows the biography and contact guidance on narrow screens', async ({
   await expect(main.getByText(profile.approach, { exact: true })).toBeVisible();
   await expect(
     main
-      .getByRole('region', { name: 'Outside of work' })
+      .getByRole('region', { name: 'The person behind the keyboard' })
       .getByText(profile.outsideWork),
   ).toBeVisible();
   expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBe(
