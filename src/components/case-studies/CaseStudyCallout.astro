@@ -1,0 +1,14 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="my-6 rounded-md border-s-4 border-action bg-panel p-stack">
+  <p class="font-semibold text-foreground">{title}</p>
+  <div class="mt-2">
+    <slot />
+  </div>
+</div>

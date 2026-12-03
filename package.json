@@ -21,6 +21,7 @@
     "test:e2e": "pnpm build && playwright test"
   },
   "dependencies": {
+    "@astrojs/mdx": "6.0.3",
     "@astrojs/react": "5.0.7",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource/syncopate": "^5.3.0",

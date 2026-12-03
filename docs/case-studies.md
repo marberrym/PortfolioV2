@@ -1,0 +1,30 @@
+# Case studies
+
+Store approved public MDX in `src/content/case-studies/`. Use a lowercase, hyphenated filename, such as `consent-audit.mdx`, for the public URL suffix. Keep private evidence and sensitive drafts outside this repository regardless of publication status.
+
+Every entry requires this frontmatter:
+
+```yaml
+---
+title: 'A descriptive title'
+description: 'A concise executive summary of the problem, contribution, and impact.'
+date: '2026-12-02'
+tags: ['Architecture', 'Reliability']
+status: draft
+---
+```
+
+Use `published` only after disclosure and copy approval. The Work index and static detail routes both use the same publication filter. A draft can be checked by the build but has no public route.
+
+The layout uses the title as the page's H1 and displays the description before the body. Start the body with H2 headings in this order:
+
+- Problem and constraints
+- Ownership
+- Decisions and tradeoffs
+- Testing and rollout
+- Impact
+- Retrospective
+
+Use `CaseStudyCallout.astro` for a decision or outcome that needs emphasis. Use `CaseStudyDiagram.astro` with an imported image, succinct alt text, a caption, and a readable description of the relationships or flow. Use only original, disclosure-approved diagrams.
+
+Run `pnpm typecheck` and `pnpm build` to validate the metadata and static routes. Use `pnpm preview` to check the Work index, the detail page, the diagram alternative, and navigation. Include only reviewed, published routes when adding links from the homepage.
