@@ -1,8 +1,12 @@
 ---
 import CareerTimeline from '../components/sections/CareerTimeline.astro';
+import ResumeDownload from '../components/ui/ResumeDownload.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
 <SiteLayout heading="Experience">
+  <p class="my-stack">
+    <ResumeDownload />
+  </p>
   <CareerTimeline />
 </SiteLayout>

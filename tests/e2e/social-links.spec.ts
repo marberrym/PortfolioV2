@@ -15,11 +15,25 @@ test('renders ordered, named profile links across the shared shell and contact p
       const list = page
         .getByRole(region)
         .getByRole('list', { name: 'Professional links' });
-      await expect(list.getByRole('link')).toHaveCount(visible.length);
+      const hasResume = route === '/about/' && region === 'main';
+      const offset = hasResume ? 1 : 0;
+      await expect(list.getByRole('link')).toHaveCount(visible.length + offset);
       for (const [index, link] of visible.entries()) {
-        const anchor = list.getByRole('link').nth(index);
+        const anchor = list.getByRole('link').nth(index + offset);
         await expect(anchor).toHaveAccessibleName(link.label);
         await expect(anchor).toHaveAttribute('href', link.href);
+      }
+      if (hasResume) {
+        const links = list.getByRole('link');
+        const resume = links.first();
+        await expect(resume).toHaveAccessibleName('Download résumé (PDF)');
+        const bounds = await resume.boundingBox();
+        for (const link of await links.all()) {
+          const box = await link.boundingBox();
+          expect(box?.height).toBe(bounds?.height);
+          expect(box?.y).toBe(bounds?.y);
+          await expect(link).toHaveCSS('text-decoration-line', 'none');
+        }
       }
     }
   }

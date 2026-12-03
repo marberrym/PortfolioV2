@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'a'> {
   href: string;
-  variant?: 'text' | 'plain';
+  variant?: 'text' | 'plain' | 'button';
 }
 
 const { variant = 'text', class: className, ...attributes } = Astro.props;
@@ -14,6 +14,8 @@ const { variant = 'text', class: className, ...attributes } = Astro.props;
   class:list={[
     variant === 'text' &&
       'text-action underline underline-offset-4 hover:decoration-2',
+    variant === 'button' &&
+      'inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-control px-3 text-sm font-semibold text-foreground hover:border-action hover:bg-panel',
     className,
   ]}
 >
