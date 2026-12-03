@@ -2,7 +2,9 @@
 import { Image } from 'astro:assets';
 import widePortrait from '../assets/portraits/matthew-marberry-wide.png';
 import ResumeDownload from '../components/ui/ResumeDownload.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
 import SocialLinks from '../components/ui/SocialLinks.astro';
+import { profile } from '../data/profile';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
@@ -19,9 +21,17 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       class="h-auto w-full"
     />
   </div>
-  <SocialLinks variant="button" class="mt-stack">
+  <div class="mt-6 max-w-prose space-y-stack text-intro text-muted">
+    <p>{profile.introduction}</p>
+    <p>{profile.approach}</p>
+  </div>
+  <SocialLinks variant="button" class="mt-6">
     <li>
       <ResumeDownload />
     </li>
   </SocialLinks>
+  <section aria-labelledby="outside-work-heading" class="mt-10 max-w-prose">
+    <SectionHeading id="outside-work-heading">Outside of work</SectionHeading>
+    <p class="mt-stack text-intro text-muted">{profile.outsideWork}</p>
+  </section>
 </SiteLayout>

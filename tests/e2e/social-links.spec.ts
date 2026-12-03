@@ -1,7 +1,49 @@
 import { expect, test } from '@playwright/test';
 import { getVisibleSocialLinks } from '../../src/config/socials';
+import { profile } from '../../src/data/profile';
 
 test.use({ javaScriptEnabled: false });
+
+test('shows the biography and contact guidance on narrow screens', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  const main = page.getByRole('main');
+
+  await page.goto('/about/');
+  await expect(
+    main.getByRole('heading', { name: 'About', level: 1 }),
+  ).toBeVisible();
+  await expect(
+    main.getByText(profile.introduction, { exact: true }),
+  ).toBeVisible();
+  await expect(main.getByText(profile.approach, { exact: true })).toBeVisible();
+  await expect(
+    main
+      .getByRole('region', { name: 'Outside of work' })
+      .getByText(profile.outsideWork),
+  ).toBeVisible();
+  expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBe(
+    320,
+  );
+
+  await page.goto('/contact/');
+  await expect(
+    main.getByRole('heading', { name: 'Contact', level: 1 }),
+  ).toBeVisible();
+  await expect(
+    main.getByText('For engineering roles or collaborations'),
+  ).toBeVisible();
+  await expect(
+    main.getByRole('link', { name: 'Email', exact: true }),
+  ).toBeVisible();
+  await expect(
+    main.getByRole('link', { name: 'Download résumé (PDF)' }),
+  ).toBeVisible();
+  expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBe(
+    320,
+  );
+});
 
 test('renders ordered, named profile links across the shared shell and contact pages', async ({
   page,
