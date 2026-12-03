@@ -16,6 +16,8 @@ status: draft
 
 Use `published` only after disclosure and copy approval. The Work index and static detail routes both use the same publication filter. A draft can be checked by the build but has no public route.
 
+Use `date` for the case study's publication date. Add `timeframe` only when the period of work is verified and approved for disclosure. A year or month range is appropriate when the evidence has limited precision.
+
 The layout uses the title as the page's H1 and displays the description before the body. Start the body with H2 headings in this order:
 
 - Problem and constraints

@@ -70,6 +70,7 @@ test('shows technical expertise below the hero and links to career evidence', as
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 720 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
 
   const expertise = page.getByRole('region', {

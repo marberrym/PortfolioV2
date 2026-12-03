@@ -8,6 +8,7 @@ const caseStudies = defineCollection({
     title: z.string().trim().min(1),
     description: z.string().trim().min(1),
     date: z.iso.date(),
+    timeframe: z.string().trim().min(1).optional(),
     tags: z.array(z.string().trim().min(1)).min(1),
     status: z.enum(['draft', 'published']),
   }),

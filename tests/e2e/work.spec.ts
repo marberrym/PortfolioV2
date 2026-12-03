@@ -40,6 +40,9 @@ test('links to the consent audit case study from Work and the homepage', async (
   await expect(
     page.getByRole('heading', { name: 'Ownership', level: 2 }),
   ).toBeVisible();
+  await expect(
+    page.getByText('Work timeframe: August–November 2026'),
+  ).toBeVisible();
   await page.getByRole('link', { name: 'Back to work' }).click();
   await expect(page).toHaveURL(/\/work\/$/);
 
@@ -48,4 +51,24 @@ test('links to the consent audit case study from Work and the homepage', async (
     .getByRole('link', { name: 'Read the consent audit case study' })
     .click();
   await expect(page).toHaveURL(/\/work\/consent-audit\/$/);
+});
+
+test('lists the incident study and distinguishes its publication date from the work timeframe', async ({
+  page,
+}) => {
+  await page.goto('/work/');
+  await page
+    .getByRole('link', { name: 'Recovering from a data integrity incident' })
+    .click();
+  await expect(page).toHaveURL(/\/work\/data-integrity-incident\/$/);
+  await expect(page.getByText('Published December 3, 2026')).toBeVisible();
+  await expect(
+    page.getByText('Work timeframe: 2026', { exact: true }),
+  ).toBeVisible();
+
+  await page.goto('/');
+  await page
+    .getByRole('link', { name: 'Read the incident response case study' })
+    .click();
+  await expect(page).toHaveURL(/\/work\/data-integrity-incident\/$/);
 });

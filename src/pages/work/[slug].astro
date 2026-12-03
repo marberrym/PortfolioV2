@@ -19,7 +19,7 @@ interface Props {
 
 const { study } = Astro.props;
 const { Content } = await render(study);
-const { title, description, date, tags } = study.data;
+const { title, description, date, timeframe, tags } = study.data;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const dateLabel = new Intl.DateTimeFormat('en', {
   dateStyle: 'long',
@@ -31,8 +31,11 @@ const dateLabel = new Intl.DateTimeFormat('en', {
   <article aria-label={title} class="mt-stack max-w-prose">
     <p class="text-intro text-muted">{description}</p>
     <p class="mt-stack text-sm text-muted">
-      <time datetime={date}>{dateLabel}</time>
+      Published <time datetime={date}>{dateLabel}</time>
     </p>
+    {timeframe && (
+      <p class="mt-1 text-sm text-muted">Work timeframe: {timeframe}</p>
+    )}
     <ul aria-label="Topics" class="mt-3 flex flex-wrap gap-2">
       {tags.map((tag) => (
         <li>
