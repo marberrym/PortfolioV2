@@ -1,0 +1,32 @@
+---
+import { getPublishedCaseStudies } from '../../lib/case-studies';
+import CaseStudyCard from '../case-studies/CaseStudyCard.astro';
+import Link from '../ui/Link.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const studies = (await getPublishedCaseStudies()).slice(0, 3);
+---
+
+{studies.length > 0 && (
+  <section
+    aria-labelledby="selected-studies-heading"
+    class="mt-12 border-t border-divider pt-8 sm:mt-section sm:pt-10"
+  >
+    <SectionHeading id="selected-studies-heading">
+      Selected case studies
+    </SectionHeading>
+    <ul class="mt-6 grid gap-2">
+      {studies.map(({ id, data }) => (
+        <li>
+          <CaseStudyCard id={id} data={data} heading="h3" compact />
+        </li>
+      ))}
+    </ul>
+    <div class="mt-6">
+      <Link href={`${base}work/`} variant="button">
+        View all case studies
+      </Link>
+    </div>
+  </section>
+)}
