@@ -1,0 +1,35 @@
+---
+title: 'Designing an AI-assisted workflow around user control'
+description: 'I collaborated on an AI-assisted data workflow and owned key parts of its integration, release, and feedback. The goal was to reduce manual work while keeping the user in control of what changed.'
+date: '2026-12-03'
+timeframe: 'March–June 2025'
+workPeriodEnd: '2025-06'
+tags: ['Applied AI', 'Product engineering', 'Reliability']
+status: published
+---
+
+## Problem and constraints
+
+The workflow required users to interrupt their task to make a series of manual decisions. Suggestions could reduce that effort, but a plausible suggestion wasn't necessarily the right choice. Users needed a way to review and revise suggestions before saving, and to continue manually when suggestions were unavailable.
+
+## Ownership
+
+I collaborated on the wider initiative. I wrote the technical specification, built parts of the application integration, and owned release readiness and the feedback integration. My scope was how the product used suggestions and recorded user decisions. Model development and training were outside my role.
+
+## Decisions and tradeoffs
+
+We kept suggestions editable and asked users to confirm the proposed changes before saving. That added a review step, but it gave users a clear chance to catch a mismatch while the decision was still reversible.
+
+I also built the feedback integration to capture whether suggestions were accepted, edited, or rejected. Those outcomes distinguish a suggestion someone used as-is from one that needed a correction. They provide a basis for evaluating the experience.
+
+## Testing and rollout
+
+I built a way to substitute predictable responses for the live model during development and testing. That let us exercise the integration and fallback behavior independently. I planned a staged release with monitoring so we could review how the workflow was behaving before expanding access.
+
+## Impact
+
+The shipped workflow gave users a way to review and apply suggestions within the task. The feedback integration recorded what users actually did with those suggestions, giving the team evidence it could use to evaluate future changes.
+
+## Retrospective
+
+I'd start a similar project by defining what the experience should do when it gets a useful suggestion, an unsuitable suggestion, or no suggestion at all. It makes the confirmation step, the manual fallback, and the feedback worth collecting easier to design together.

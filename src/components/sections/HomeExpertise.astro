@@ -1,12 +1,8 @@
 ---
-import { getPublishedCaseStudies } from '../../lib/case-studies';
 import Link from '../ui/Link.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const studies = await getPublishedCaseStudies();
-const consentAudit = studies.find(({ id }) => id === 'consent-audit');
-const incident = studies.find(({ id }) => id === 'data-integrity-incident');
 const areas = [
   {
     title: 'Platform architecture',
@@ -80,17 +76,7 @@ const areas = [
       </li>
     ))}
   </ul>
-  <div class="mt-6 flex flex-wrap items-center gap-3">
-    {consentAudit && (
-      <Link href={`${base}work/${consentAudit.id}/`} variant="button">
-        Read the consent audit case study
-      </Link>
-    )}
-    {incident && (
-      <Link href={`${base}work/${incident.id}/`} variant="button">
-        Read the incident response case study
-      </Link>
-    )}
+  <div class="mt-6">
     <Link href={`${base}experience/`} variant="button">
       View experience
     </Link>

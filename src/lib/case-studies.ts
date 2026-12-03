@@ -8,6 +8,8 @@ export async function getPublishedCaseStudies() {
 
   return studies.sort(
     (a, b) =>
-      b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id),
+      b.data.workPeriodEnd.localeCompare(a.data.workPeriodEnd) ||
+      b.data.date.localeCompare(a.data.date) ||
+      a.id.localeCompare(b.id),
   );
 }
