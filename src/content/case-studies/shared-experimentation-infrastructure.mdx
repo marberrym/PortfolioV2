@@ -1,0 +1,33 @@
+---
+title: 'Building experimentation infrastructure that outlasts the experiment'
+description: 'I led the engineering for a product experiment and built a shared way to determine eligibility, render the right experience, and retire the experiment cleanly.'
+date: '2026-12-03'
+timeframe: 'February–June 2026'
+workPeriodEnd: '2026-06'
+tags: ['Experimentation', 'Frontend architecture', 'Release engineering']
+status: published
+---
+
+## Problem and constraints
+
+The product needed to test a new experience for a subset of users. An experiment had to answer two questions in order: does this user qualify, and which experience should they see? If the interface rendered before those questions were resolved, a user could briefly see the wrong version. We also needed a way to test each experience and remove temporary code once a decision was made.
+
+## Ownership
+
+I owned engineering for the experiment and built the shared logic that determined eligibility and exposed the information the interface needed to render. I partnered with another team on experiment design and handled the engineering cleanup when the experiment ended.
+
+## Decisions and tradeoffs
+
+I separated eligibility from assignment. The application checked whether the experiment applied before assigning a variant, and the interface waited for the result before showing an experiment-specific experience. Waiting introduces a loading state, but it avoids showing a version that might immediately be replaced. Keeping those rules in shared code also meant individual screens could focus on how to render their variants.
+
+## Testing and rollout
+
+I built a way to exercise different variants during development so engineers could verify each experience without waiting for a live assignment. The shared logic also supported incremental adoption, so a team could move one use case at a time and verify its behavior before moving the next.
+
+## Impact
+
+The experiment concluded with a decision to keep the existing experience, and I removed the temporary variant code. The shared eligibility logic stayed in use and was reused for another team's experiment.
+
+## Retrospective
+
+I’d plan for teardown when designing a similar experiment. Feature-specific code should be easy to remove, and shared code should solve a problem that will still matter once the experiment is over. In this case, eligibility, assignment, and rendering timing were worth keeping because the next experiment had to answer the same questions.
