@@ -1,11 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import widePortrait from '../assets/portraits/matthew-marberry-wide.png';
+import EngineeringPhilosophy from '../components/sections/EngineeringPhilosophy.astro';
+import Link from '../components/ui/Link.astro';
 import ResumeDownload from '../components/ui/ResumeDownload.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import SocialLinks from '../components/ui/SocialLinks.astro';
 import { profile } from '../data/profile';
 import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <SiteLayout heading="About">
@@ -21,17 +25,51 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       class="h-auto w-full"
     />
   </div>
-  <div class="mt-6 max-w-prose space-y-stack text-intro text-muted">
-    <p>{profile.introduction}</p>
-    <p>{profile.approach}</p>
-  </div>
-  <SocialLinks variant="button" class="mt-6">
-    <li>
-      <ResumeDownload />
-    </li>
-  </SocialLinks>
-  <section aria-labelledby="outside-work-heading" class="mt-10 max-w-prose">
-    <SectionHeading id="outside-work-heading">Outside of work</SectionHeading>
+  <section
+    aria-labelledby="about-introduction-heading"
+    class="mt-6 max-w-prose"
+  >
+    <SectionHeading id="about-introduction-heading">
+      Beyond the code
+    </SectionHeading>
+    <div class="mt-stack space-y-stack text-intro text-muted">
+      <p>{profile.introduction}</p>
+      <p>{profile.approach}</p>
+    </div>
+  </section>
+  <section aria-labelledby="career-journey-heading" class="mt-12 max-w-prose">
+    <SectionHeading id="career-journey-heading">
+      From engineer to technical leader
+    </SectionHeading>
+    <p class="mt-stack text-intro text-muted">
+      I built and maintained enterprise features at Tensure Consulting before
+      stepping into a lead role, where I helped shape the roadmap and
+      coordinated staged releases. As a Senior Software Engineer at Intuit
+      Mailchimp, I help modernize legacy platforms and take changes from
+      technical planning through testing and rollout.
+    </p>
+    <p class="mt-stack">
+      <Link href={`${base}experience/`}>View my career timeline</Link>
+    </p>
+  </section>
+  <EngineeringPhilosophy />
+  <section aria-labelledby="outside-work-heading" class="mt-12 max-w-prose">
+    <SectionHeading id="outside-work-heading">
+      The person behind the keyboard
+    </SectionHeading>
     <p class="mt-stack text-intro text-muted">{profile.outsideWork}</p>
+  </section>
+  <section
+    aria-labelledby="about-connect-heading"
+    class="mt-12 border-t border-divider pt-8"
+  >
+    <SectionHeading id="about-connect-heading">
+      Let’s build something meaningful
+    </SectionHeading>
+    <SocialLinks variant="button" class="mt-stack">
+      <li>
+        <ResumeDownload />
+      </li>
+    </SocialLinks>
   </section>
 </SiteLayout>

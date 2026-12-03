@@ -1,0 +1,49 @@
+---
+import { engineeringPrinciples } from '../../data/engineering-philosophy';
+import Card from '../ui/Card.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const icons = {
+  scale:
+    'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M3 3l6 6m12-6-6 6m6 12-6-6M3 21l6-6',
+  quality: 'M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Zm-3-10 2 2 4-4',
+  ai: 'M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7L12 2Z',
+  people:
+    'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4m-2-12a4 4 0 0 1 0 8M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+  outcomes: 'M3 3v18h18M8 15l4-4 3 3 6-7m-5 0h5v5',
+  growth:
+    'M12 22V12m0 5c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-4c0-6 3-9 8-9 0 5-3 9-8 9Z',
+} satisfies Record<(typeof engineeringPrinciples)[number]['icon'], string>;
+---
+
+<section aria-labelledby="engineering-philosophy-heading" class="mt-12">
+  <SectionHeading id="engineering-philosophy-heading">
+    How I approach engineering
+  </SectionHeading>
+  <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+    {engineeringPrinciples.map(({ title, description, icon }) => (
+      <li>
+        <Card as="div" class="flex h-full items-start gap-3">
+          <span class="grid size-9 shrink-0 place-items-center rounded-md bg-background text-action">
+            <svg
+              aria-hidden="true"
+              class="size-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d={icons[icon]} />
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <h3 class="text-lg font-semibold">{title}</h3>
+            <p class="mt-2 text-muted">{description}</p>
+          </div>
+        </Card>
+      </li>
+    ))}
+  </ul>
+</section>
