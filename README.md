@@ -21,6 +21,8 @@ The build writes deployable files to `dist/`.
 - `src/lib/` contains shared TypeScript logic.
 - `tests/` contains Vitest unit tests and Playwright browser smoke tests.
 
+See [case study authoring](docs/case-studies.md) for MDX metadata, publication rules, and diagrams.
+
 Keep changes focused and reference the associated POR issue. Follow [AGENTS.md](AGENTS.md)
 for architecture, content review, and release requirements. Keep credentials, employer
 records, and the private evidence archive out of the repository and build inputs.
