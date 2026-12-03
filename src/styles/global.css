@@ -61,3 +61,13 @@
   outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portrait-frame > img {
+    transition: scale 250ms ease-out;
+  }
+
+  .portrait-frame:hover > img {
+    scale: 1.035;
+  }
+}

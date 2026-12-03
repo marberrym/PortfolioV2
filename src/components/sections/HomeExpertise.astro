@@ -1,0 +1,84 @@
+---
+import Link from '../ui/Link.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const areas = [
+  {
+    title: 'Platform architecture',
+    icon: 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4m-6 4v-4h12v4',
+    description:
+      'I help modernize legacy workflows with data integrity in mind. During a website replacement, I helped keep data in sync while both versions ran side by side, making it possible to transition in stages.',
+  },
+  {
+    title: 'Operational reliability',
+    icon: 'M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Zm-3-10 2 2 4-4',
+    description:
+      'I take platform changes from technical planning through implementation, testing, and staged rollout. I start by understanding the behavior teams rely on and use tests and staged releases to make changes easier to verify.',
+  },
+  {
+    title: 'Product engineering',
+    icon: 'M8 6 2 12l6 6m8-12 6 6-6 6m-2-15-4 18',
+    description:
+      'As a startup’s sole engineer, I built features across the stack, from the database design to the frontend and backend, and deployed applications to AWS. At Tensure, I built and maintained features for enterprise products.',
+  },
+  {
+    title: 'Technical leadership',
+    icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4m-2-12a4 4 0 0 1 0 8M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+    description:
+      'At Tensure, I helped shape the engineering roadmap and coordinated staged releases. I also helped design the technical interview process for engineering hires in India and conducted interviews as part of that process.',
+  },
+] as const;
+---
+
+<section
+  aria-labelledby="expertise-heading"
+  class="mt-12 border-t border-divider pt-8 sm:mt-section sm:pt-10"
+>
+  <SectionHeading id="expertise-heading">
+    Technical expertise and leadership
+  </SectionHeading>
+  <ul class="mt-6 grid items-start gap-3 sm:grid-cols-2">
+    {areas.map(({ title, description, icon }) => (
+      <li>
+        <details class="group rounded-lg border border-control bg-panel open:border-action sm:open:min-h-72 lg:open:min-h-44">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-lg p-3 text-base font-semibold hover:text-action [&::-webkit-details-marker]:hidden">
+            <span class="grid size-9 shrink-0 place-items-center rounded-md bg-background text-action">
+              <svg
+                aria-hidden="true"
+                class="size-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d={icon} />
+              </svg>
+            </span>
+            <span class="flex-1">{title}</span>
+            <svg
+              aria-hidden="true"
+              class="size-4 shrink-0 text-action group-open:rotate-180"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <p class="max-w-prose px-3 pb-4 text-muted">{description}</p>
+        </details>
+      </li>
+    ))}
+  </ul>
+  <div class="mt-6">
+    <Link href={`${base}experience/`} variant="button">
+      View experience
+    </Link>
+  </div>
+</section>

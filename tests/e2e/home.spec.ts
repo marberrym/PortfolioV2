@@ -66,6 +66,59 @@ test('serves meaningful HTML and responsive light and dark styles', async ({
   );
 });
 
+test('shows technical expertise below the hero and links to career evidence', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/');
+
+  const expertise = page.getByRole('region', {
+    name: 'Technical expertise and leadership',
+  });
+  await expect(expertise.locator('details[open]')).toHaveCount(0);
+  for (const name of [
+    'Platform architecture',
+    'Operational reliability',
+    'Product engineering',
+    'Technical leadership',
+  ]) {
+    await expect(expertise.locator('summary').getByText(name)).toBeVisible();
+  }
+  const reliability = expertise.locator('details').filter({
+    hasText: 'Operational reliability',
+  });
+  const summary = reliability.locator('summary');
+  const description = reliability.locator('p');
+  await expect(description).toBeHidden();
+  await summary.focus();
+  await summary.press('Enter');
+  await expect(description).toBeVisible();
+  await summary.press('Space');
+  await expect(description).toBeHidden();
+  expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBe(
+    320,
+  );
+
+  const cards = expertise.locator('details');
+  for (const width of [640, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const card of await cards.all()) {
+      if ((await card.getAttribute('open')) === null) {
+        await card.locator('summary').click();
+      }
+    }
+    const heights = await cards.evaluateAll((elements) =>
+      elements.map((element) => element.getBoundingClientRect().height),
+    );
+    expect(new Set(heights).size).toBe(1);
+  }
+
+  await expertise.getByRole('link', { name: 'View experience' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Experience', level: 1 }),
+  ).toBeVisible();
+});
+
 test('advertises and serves both favicon formats', async ({
   page,
   request,
