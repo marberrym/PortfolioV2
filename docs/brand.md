@@ -54,3 +54,11 @@ The PNGs preserve the source proportions and use lossless compression.
   including it and the derived wordmark in the public repository. The wordmark
   preserves the existing SVG path. Matthew approved the final monogram and
   wordmark after reviewing the visual approval sheet.
+
+## Stratyra project mark
+
+The Projects page uses copies of Stratyra’s icon assets from
+`packages/design-tokens/src/brand/logo-icon-light.svg` and `logo-icon.svg` in the
+Stratyra platform repository. The copies live in `public/brand/` as
+`stratyra-logo-light-mode.svg` and `stratyra-logo-dark-mode.svg`. The visible
+project heading supplies the accessible name on the card.

@@ -87,7 +87,7 @@ a transition month. Review any new public details before adding them.
 Preview and CI builds emit `noindex` by default. The preview robots file allows
 crawlers to read that directive and omits the sitemap hint. The sitemap lists
 canonical URLs for the approved production routes and published case studies.
-The unfinished Projects route and the 404 page are excluded.
+The 404 page is excluded.
 
 After production cutover is authorized, set `PORTFOLIO_INDEXABLE=1` for the
 production build, using the root base path. Subpath builds retain `noindex`

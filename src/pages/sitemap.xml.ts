@@ -3,7 +3,7 @@ import { getPublishedCaseStudies } from '../lib/case-studies';
 import { canonicalUrl, pages } from '../lib/seo';
 
 export const GET: APIRoute = async ({ site }) => {
-  const routes = Object.keys(pages).filter((route) => !pages[route]?.noindex);
+  const routes = Object.keys(pages);
   const studies = await getPublishedCaseStudies();
   const urls = [...routes, ...studies.map(({ id }) => `/work/${id}/`)]
     .map(

@@ -40,7 +40,7 @@ const person =
 ---
 
 <title>{fullTitle}</title>
-{(!isIndexableBuild() || noindex || page?.noindex || !canonical) && (
+{(!isIndexableBuild() || noindex || !canonical) && (
   <meta name="robots" content="noindex" />
 )}
 {summary && <meta name="description" content={summary} />}
