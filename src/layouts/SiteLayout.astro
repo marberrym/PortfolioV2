@@ -36,7 +36,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       sizes="any"
     />
   </head>
-  <body class="flex min-h-screen flex-col bg-background text-foreground">
+  <body class="relative flex min-h-screen flex-col bg-background text-foreground">
     <Link
       href="#main-content"
       variant="plain"
@@ -44,20 +44,71 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     >
       Skip to content
     </Link>
-    <SiteHeader />
-    <Container
-      as="main"
-      id="main-content"
-      tabindex="-1"
-      class="flex-1 py-section sm:py-section-wide"
-    >
-      <slot name="page-heading">
-        <h1 class="text-display font-semibold tracking-tight sm:text-display-wide">
-          {heading}
-        </h1>
-      </slot>
-      <slot />
-    </Container>
+    <div class="site-frame relative flex flex-1 flex-col">
+      <SiteHeader />
+      <Container
+        as="main"
+        id="main-content"
+        tabindex="-1"
+        class="flex-1 py-section sm:py-section-wide"
+      >
+        <slot name="page-heading">
+          <h1 class="text-display font-semibold tracking-tight sm:text-display-wide">
+            {heading}
+          </h1>
+        </slot>
+        <slot />
+      </Container>
+    </div>
     <SiteFooter />
   </body>
 </html>
+
+<style>
+  @media (min-width: 72rem) {
+    .site-frame::before,
+    .site-frame::after {
+      --pattern-line: color-mix(in srgb, var(--color-accent) 24%, transparent);
+      --pattern-fill: color-mix(in srgb, var(--color-accent) 7%, transparent);
+      /* A full repeat of both diagonals keeps the grid aligned at any page height. */
+      --pattern-tile: 4rem 2.309401rem;
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inline-size: min(18rem, calc((100% - 64rem) / 2));
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          30deg,
+          var(--pattern-line) 0 1px,
+          transparent 1px 2rem
+        ),
+        repeating-linear-gradient(
+          150deg,
+          var(--pattern-line) 0 1px,
+          transparent 1px 2rem
+        ),
+        repeating-linear-gradient(
+          90deg,
+          var(--pattern-line) 0 1px,
+          transparent 1px 2rem
+        ),
+        linear-gradient(to right, var(--pattern-fill), transparent);
+      background-size:
+        var(--pattern-tile),
+        var(--pattern-tile),
+        var(--pattern-tile),
+        100% 100%;
+      mask-image: linear-gradient(to right, #000, transparent);
+    }
+
+    .site-frame::before {
+      left: 0;
+    }
+
+    .site-frame::after {
+      right: 0;
+      scale: -1 1;
+    }
+  }
+</style>
