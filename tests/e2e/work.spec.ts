@@ -21,6 +21,9 @@ test('links to the consent audit case study from the full Work card', async ({
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/work/');
   const card = page.getByRole('link', { name: title });
+  await expect(card).toHaveAccessibleName(
+    /^Making consent changes auditable in a legacy platform I led the legacy-platform work/,
+  );
   const cardTitle = card.getByRole('heading', { name: title });
   await expect(card).toHaveCSS('text-decoration-line', 'none');
   expect(
