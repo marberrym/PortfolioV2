@@ -54,9 +54,22 @@ python3 -m http.server 4321 --bind 127.0.0.1 --directory portfolio-static-previe
 ```
 
 Open <http://127.0.0.1:4321/>. The foundation page includes a `noindex` directive.
-The workflow uses read-only repository permissions and has no deployment job.
-An online preview requires a separate, verified Pages staging repository.
-Production publishing is reserved for the owner-approved cutover in POR-37.
+The PR workflow uses read-only repository permissions.
+
+### Shareable GitHub Pages preview
+
+The **Portfolio Pages preview** workflow is manual. After it is on `main`, open
+**Actions → Portfolio Pages preview → Run workflow**. Leave **Publish to the
+Portfolio V2 GitHub Pages preview** off to download a build artifact.
+
+To publish the preview, set **Settings → Pages → Source** to **GitHub Actions**
+on `marberrym/PortfolioV2`, leave its custom domain empty, and run the workflow
+from `main` with the publish option on. The deployment checks that its
+destination is <https://marberrym.github.io/PortfolioV2/>. The build uses the
+`/PortfolioV2` base path and retains `noindex`.
+
+The deployed preview is public. Production publishing is reserved for the
+owner-approved cutover in POR-37.
 
 ## Site shell
 
