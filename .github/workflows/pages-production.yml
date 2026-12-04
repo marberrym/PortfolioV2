@@ -1,0 +1,109 @@
+name: Portfolio Pages production
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Enter matthew-marberry.com to publish. Leave blank to build only.
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  # The preview workflow deploys to the same Pages site.
+  group: portfolio-pages-preview
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      PORTFOLIO_INDEXABLE: '1'
+
+    steps:
+      - name: Validate publication request
+        if: inputs.confirmation != ''
+        env:
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          if [[ "$CONFIRMATION" != 'matthew-marberry.com' || "$GITHUB_REPOSITORY" != 'marberrym/PortfolioV2' || "$GITHUB_REF" != 'refs/heads/main' ]]; then
+            echo "::error::Production publishing requires main in marberrym/PortfolioV2 and the exact domain as confirmation."
+            exit 1
+          fi
+
+      - name: Check out sources
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:pages --base /
+
+      - name: Verify production output
+        run: |
+          test -s dist/resume/matthew-marberry-resume.pdf
+          grep -Fq 'href="/work/"' dist/index.html
+          grep -Fq 'href="/rss.xml"' dist/blog/index.html
+          grep -Fq '<link rel="canonical" href="https://matthew-marberry.com/"' dist/index.html
+          grep -Fxq 'Sitemap: https://matthew-marberry.com/sitemap.xml' dist/robots.txt
+          grep -Fq '<loc>https://matthew-marberry.com/</loc>' dist/sitemap.xml
+          grep -Fq '<meta name="robots" content="noindex"' dist/404.html
+          if grep -Fq 'name="robots" content="noindex"' dist/index.html; then
+            echo "::error::The production homepage must be indexable."
+            exit 1
+          fi
+
+      - name: Upload build for review
+        if: inputs.confirmation == ''
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: portfolio-pages-production
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload Pages artifact
+        if: inputs.confirmation != ''
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: dist/
+
+  publish:
+    if: inputs.confirmation != '' && github.repository == 'marberrym/PortfolioV2' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Verify the production destination
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          site="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq 'select(.cname == "matthew-marberry.com" and .build_type == "workflow") | .html_url')"
+          if [[ "${site%/}" != 'https://matthew-marberry.com' ]]; then
+            echo "::error::Production publishing requires the production custom domain and the GitHub Actions Pages source."
+            exit 1
+          fi
+
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
