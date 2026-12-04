@@ -18,7 +18,7 @@ export const pages: Readonly<Record<string, PageMetadata | undefined>> = {
   },
   '/work/': {
     description:
-      'Read Matthew Marberry’s engineering case studies on platform architecture, data integrity, incident response, and applied AI.',
+      'Read Matthew Marberry’s engineering case studies on platform architecture, data integrity, experimentation, and applied AI.',
   },
   '/blog/': {
     description:
@@ -30,7 +30,7 @@ export const pages: Readonly<Record<string, PageMetadata | undefined>> = {
   },
   '/projects/': {
     description:
-      'Explore Matthew Marberry’s independent projects, including Stratyra and the source code behind this Astro portfolio.',
+      'Explore the project and source code behind Matthew Marberry’s Astro portfolio.',
   },
 };
 

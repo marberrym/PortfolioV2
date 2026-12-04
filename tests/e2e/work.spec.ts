@@ -50,18 +50,17 @@ test('links to the consent audit case study from the full Work card', async ({
   await expect(page).toHaveURL(/\/work\/$/);
 });
 
-test('lists the incident study and distinguishes its publication date from the work timeframe', async ({
+test('excludes the withdrawn incident study from public routes and discovery', async ({
   page,
+  request,
 }) => {
-  await page.goto('/work/');
-  await page
-    .getByRole('link', { name: 'Recovering from a data integrity incident' })
-    .click();
-  await expect(page).toHaveURL(/\/work\/data-integrity-incident\/$/);
-  await expect(page.getByText('Published December 3, 2026')).toBeVisible();
-  await expect(
-    page.getByText('Work timeframe: 2026', { exact: true }),
-  ).toBeVisible();
+  const route = '/work/data-integrity-incident/';
+  for (const listing of ['/', '/work/']) {
+    await page.goto(listing);
+    await expect(page.locator(`a[href="${route}"]`)).toHaveCount(0);
+  }
+  expect((await request.get(route)).status()).toBe(404);
+  expect(await (await request.get('/sitemap.xml')).text()).not.toContain(route);
 });
 
 test('orders case studies by work period and shows the latest three on Home', async ({
@@ -76,7 +75,6 @@ test('orders case studies by work period and shows the latest three on Home', as
   const knownOrder = [
     '/work/consent-audit/',
     '/work/shared-experimentation-infrastructure/',
-    '/work/data-integrity-incident/',
     '/work/multi-channel-subscription-architecture/',
     '/work/ai-assisted-data-intelligence/',
   ];

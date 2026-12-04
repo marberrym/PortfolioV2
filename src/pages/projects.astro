@@ -4,95 +4,28 @@ import Link from '../components/ui/Link.astro';
 import Logo from '../components/ui/Logo.astro';
 import Tag from '../components/ui/Tag.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const projects = [
-  {
-    logo: 'stratyra',
-    name: 'Stratyra',
-    status: 'In development',
-    description:
-      'I’m building Stratyra, an independent project exploring how AI can help businesses make better-informed decisions.',
-    href: 'https://stratyra.com/',
-    linkLabel: 'Visit Stratyra’s public site',
-  },
-  {
-    logo: 'portfolio',
-    name: 'Portfolio V2',
-    status: 'Public source code',
-    description:
-      'I built this portfolio as a static Astro site with accessible navigation, keyboard and browser tests, and an MDX publishing workflow for engineering case studies.',
-    href: 'https://github.com/marberrym/PortfolioV2',
-    linkLabel: 'View Portfolio V2 on GitHub',
-  },
-] as const;
 ---
 
 <SiteLayout heading="Projects">
-  <ul class="mt-6 grid gap-stack">
-    {projects.map(({ logo, name, status, description, href, linkLabel }) => (
-      <li>
-        <Card class="border-s-4 border-s-action">
-          <div class="flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              class="grid size-10 shrink-0 place-items-center"
-            >
-              {logo === 'stratyra' ? (
-                <>
-                  <img
-                    class="stratyra-logo-light"
-                    src={`${base}brand/stratyra-logo-light-mode.svg`}
-                    alt=""
-                    width="40"
-                    height="40"
-                  />
-                  <img
-                    class="stratyra-logo-dark"
-                    src={`${base}brand/stratyra-logo-dark-mode.svg`}
-                    alt=""
-                    width="40"
-                    height="40"
-                  />
-                </>
-              ) : (
-                <Logo variant="monogram" size={32} />
-              )}
-            </span>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <h2 class="text-2xl font-semibold tracking-tight">{name}</h2>
-              <Tag class="bg-background text-action">{status}</Tag>
-            </div>
-          </div>
-          <p class="mt-3 max-w-prose text-muted">{description}</p>
-          <div class="mt-stack">
-            <Link {href} variant="button">
-              {linkLabel}
-            </Link>
-          </div>
-        </Card>
-      </li>
-    ))}
-  </ul>
+  <Card class="mt-6 border-s-4 border-s-action">
+    <div class="flex items-center gap-3">
+      <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center">
+        <Logo variant="monogram" size={32} />
+      </span>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <h2 class="text-2xl font-semibold tracking-tight">Portfolio V2</h2>
+        <Tag class="bg-background text-action">Public source code</Tag>
+      </div>
+    </div>
+    <p class="mt-3 max-w-prose text-muted">
+      I built this portfolio as a static Astro site with accessible navigation,
+      keyboard and browser tests, and an MDX publishing workflow for engineering
+      case studies.
+    </p>
+    <div class="mt-stack">
+      <Link href="https://github.com/marberrym/PortfolioV2" variant="button">
+        View Portfolio V2 on GitHub
+      </Link>
+    </div>
+  </Card>
 </SiteLayout>
-
-<style>
-  .stratyra-logo-dark,
-  :global(:root[data-theme='dark']) .stratyra-logo-light {
-    display: none;
-  }
-
-  :global(:root[data-theme='dark']) .stratyra-logo-dark {
-    display: block;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme])) .stratyra-logo-light {
-      display: none;
-    }
-
-    :global(:root:not([data-theme])) .stratyra-logo-dark {
-      display: block;
-    }
-  }
-</style>
