@@ -10,7 +10,7 @@ status: published
 
 ## Problem and constraints
 
-As the platform prepared to support another communication channel, similar subscription rules lived in several places. Adding another parallel implementation would have meant maintaining more versions of those rules. The existing platform was already in use, so we needed a way to share behavior and migrate gradually while preserving what each consent state meant.
+Similar subscription rules lived in several places, which made changes harder to apply consistently. The existing platform was already in use, so we needed a way to share behavior and migrate gradually while preserving what each consent state meant.
 
 ## Ownership
 
@@ -20,7 +20,7 @@ I owned the shared subscription design and the refactoring that moved existing u
 
 I moved common subscription behavior into a shared layer while preserving distinctions that mattered to each channel. For example, a person who had never opted in and a person who had actively opted out could both have an inactive subscription, but those states mean different things. A shared design needed to preserve that distinction wherever it mattered.
 
-A new channel could have reused a copy of an existing implementation. A shared layer took more coordination up front, but it gave us a common place to apply and test subscription rules as the platform evolved.
+Keeping each implementation separate would have avoided the immediate cost of a refactor. A shared layer took more coordination up front, but it gave us a common place to apply and test subscription rules as the platform evolved.
 
 ## Testing and rollout
 
@@ -28,7 +28,7 @@ I used unit tests to cover the updated behavior and introduced changes in stages
 
 ## Impact
 
-The work established a shared foundation for extending subscription behavior and reduced the amount of channel-specific code the team needed to maintain. Preserving the meaning of existing consent states gave the team a clearer basis for reviewing future changes.
+I retired superseded interfaces where the migration was complete. That left fewer channel-specific paths to maintain, while preserving the distinction between someone who had never opted in and someone who had opted out.
 
 ## Retrospective
 
