@@ -93,3 +93,8 @@ After production cutover is authorized, set `PORTFOLIO_INDEXABLE=1` for the
 production build, using the root base path. Subpath builds retain `noindex`
 even with that flag. Verify production canonicals, the public social image,
 `robots.txt`, and `sitemap.xml` before submitting the sitemap in Search Console.
+
+## Technical blog
+
+See the [blog authoring guide](docs/blog.md) for content metadata, preview,
+and publishing instructions.

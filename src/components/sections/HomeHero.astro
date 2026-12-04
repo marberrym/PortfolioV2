@@ -4,7 +4,9 @@ import portrait from '../../assets/portraits/matthew-marberry.png';
 import { getVisibleSocialLinks } from '../../config/socials';
 import { profile } from '../../data/profile';
 import Link from '../ui/Link.astro';
+import Logo from '../ui/Logo.astro';
 import ResumeDownload from '../ui/ResumeDownload.astro';
+import SocialIcon from '../ui/SocialIcon.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const github = getVisibleSocialLinks().find(({ icon }) => icon === 'github');
@@ -31,17 +33,20 @@ const github = getVisibleSocialLinks().find(({ icon }) => icon === 'github');
       <Link
         href={`${base}contact/`}
         variant="plain"
-        class="primary-cta inline-flex min-h-9 items-center rounded-md bg-action px-3 text-sm font-semibold text-action-text"
+        class="primary-cta inline-flex min-h-9 items-center gap-2 rounded-md bg-action px-3 text-sm font-semibold text-action-text"
       >
+        <span
+          aria-hidden="true"
+          class="inline-flex [--color-logo:var(--color-on-accent)]"
+        >
+          <Logo variant="monogram" size={15} />
+        </span>
         Get in touch
       </Link>
       <ResumeDownload />
       {github && (
-        <Link
-          href={github.href}
-          variant="plain"
-          class="inline-flex min-h-9 items-center rounded-md border border-control px-3 text-sm font-semibold text-foreground hover:border-action hover:bg-panel"
-        >
+        <Link href={github.href} variant="button">
+          <SocialIcon icon="github" />
           View GitHub
         </Link>
       )}

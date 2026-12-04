@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import ArticleCards from '../../components/blog/ArticleCards.astro';
+import Link from '../../components/ui/Link.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import {
+  articleDate,
+  getPublishedPosts,
+  matchesTopic,
+  readingMinutes,
+  topicSlug,
+  type BlogPost,
+} from '../../lib/blog';
+import '../../styles/prose.css';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.data.slug },
+    props: {
+      post,
+      related: posts
+        .filter(
+          (candidate) =>
+            candidate.id !== post.id &&
+            (matchesTopic(
+              candidate,
+              'category',
+              topicSlug(post.data.category),
+            ) ||
+              post.data.tags.some((tag) =>
+                matchesTopic(candidate, 'tag', topicSlug(tag)),
+              )),
+        )
+        .slice(0, 3),
+    },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+  related: BlogPost[];
+}
+
+const { post, related } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, date, updated, category, tags, cover } = post.data;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+
+<SiteLayout
+  heading={title}
+  {description}
+  publishedAt={date}
+  modifiedAt={updated}
+>
+  <article aria-label={title} class="mt-stack">
+    <div class="max-w-prose">
+      <p class="text-intro text-muted">{description}</p>
+      <p class="mt-stack text-sm text-muted">
+        Published{' '}
+        <time datetime={date}>{articleDate.format(new Date(date))}</time>
+        <span aria-hidden="true"> · </span>
+        {readingMinutes(post.body)} min read
+      </p>
+      {updated && updated !== date && (
+        <p class="mt-1 text-sm text-muted">
+          Updated{' '}
+          <time datetime={updated}>
+            {articleDate.format(new Date(updated))}
+          </time>
+        </p>
+      )}
+      <ul
+        aria-label="Article topics"
+        class="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm"
+      >
+        <li>
+          <Link href={`${base}blog/category/${topicSlug(category)}/`}>
+            {category}
+          </Link>
+        </li>
+        {tags.map((tag) => (
+          <li>
+            <Link href={`${base}blog/tag/${topicSlug(tag)}/`}>{tag}</Link>
+          </li>
+        ))}
+      </ul>
+      {cover && (
+        <Image
+          src={cover.image}
+          alt={cover.alt}
+          width={720}
+          widths={[360, 720, 1080]}
+          sizes="(min-width: 48rem) 65ch, calc(100vw - 3rem)"
+          class="mt-6 h-auto w-full rounded-lg"
+        />
+      )}
+      {sections.length >= 3 && (
+        <nav
+          aria-labelledby="article-contents"
+          class="mt-6 rounded-lg border border-divider bg-panel p-stack"
+        >
+          <p id="article-contents" class="font-semibold">
+            On this page
+          </p>
+          <ul class="mt-2 space-y-2">
+            {sections.map(({ slug, text }) => (
+              <li>
+                <Link href={`#${slug}`}>{text}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      <div class="prose-body mt-8">
+        <Content />
+      </div>
+      <p class="mt-8">
+        <Link href={`${base}blog/`} variant="button">
+          Back to blog
+        </Link>
+      </p>
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section aria-labelledby="related-articles" class="mt-12">
+      <SectionHeading id="related-articles">Related articles</SectionHeading>
+      <ArticleCards posts={related} heading="h3" />
+    </section>
+  )}
+</SiteLayout>

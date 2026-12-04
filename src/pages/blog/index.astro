@@ -1,0 +1,11 @@
+---
+import BlogIndex from '../../components/blog/BlogIndex.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getPublishedPosts } from '../../lib/blog';
+
+const posts = await getPublishedPosts();
+---
+
+<SiteLayout heading="Blog">
+  <BlogIndex {posts} allPosts={posts} />
+</SiteLayout>

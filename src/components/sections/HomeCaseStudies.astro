@@ -1,6 +1,6 @@
 ---
 import { getPublishedCaseStudies } from '../../lib/case-studies';
-import CaseStudyCard from '../case-studies/CaseStudyCard.astro';
+import ContentCard from '../ui/ContentCard.astro';
 import Link from '../ui/Link.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 
@@ -19,7 +19,13 @@ const studies = (await getPublishedCaseStudies()).slice(0, 3);
     <ul class="mt-6 grid gap-2">
       {studies.map(({ id, data }) => (
         <li>
-          <CaseStudyCard id={id} data={data} heading="h3" compact />
+          <ContentCard
+            id={`study-${id}`}
+            href={`${base}work/${id}/`}
+            data={data}
+            heading="h3"
+            compact
+          />
         </li>
       ))}
     </ul>

@@ -1,0 +1,38 @@
+.prose-body h2 {
+  margin-block: 2rem 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.prose-body h3 {
+  margin-block: 1.5rem 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.prose-body p + p {
+  margin-block-start: 1rem;
+}
+
+.prose-body p,
+.prose-body li {
+  line-height: 1.75;
+}
+
+.prose-body ul:not([class]),
+.prose-body ol:not([class]) {
+  margin-block: 1rem;
+  padding-inline-start: 1.5rem;
+  list-style: revert;
+}
+
+.prose-body a:not([class]) {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.prose-body pre {
+  margin-block: 1rem;
+  overflow-x: auto;
+  padding: 1rem;
+}

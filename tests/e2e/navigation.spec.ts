@@ -12,6 +12,7 @@ test('shares the shell and marks the current route on desktop', async ({
     ['Work', '/work/'],
     ['Experience', '/experience/'],
     ['Projects', '/projects/'],
+    ['Blog', '/blog/'],
     ['About', '/about/'],
     ['Contact', '/contact/'],
   ] as const;

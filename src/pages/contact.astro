@@ -1,15 +1,58 @@
 ---
+import Link from '../components/ui/Link.astro';
 import ResumeDownload from '../components/ui/ResumeDownload.astro';
-import SocialLinks from '../components/ui/SocialLinks.astro';
+import { getVisibleSocialLinks } from '../config/socials';
+import SocialIcon from '../components/ui/SocialIcon.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+
+const links = getVisibleSocialLinks();
+const email = links.find(({ icon }) => icon === 'email');
+const linkedin = links.find(({ icon }) => icon === 'linkedin');
+const github = links.find(({ icon }) => icon === 'github');
 ---
 
 <SiteLayout heading="Contact">
-  <p class="mt-stack max-w-prose text-intro text-muted">
-    For engineering roles or collaborations, reach out by email or LinkedIn.
-  </p>
-  <SocialLinks class="mt-stack" />
-  <p class="mt-stack">
-    <ResumeDownload />
-  </p>
+  <div class="mt-stack max-w-prose space-y-stack text-intro text-muted">
+    <p>
+      I’m happy to talk about engineering roles, technical collaborations, or
+      the work featured here.
+    </p>
+    <p>
+      If you’re reaching out about a role, I’d love to hear what your team is
+      building and what problems you’re trying to solve.
+    </p>
+  </div>
+  <div class="mt-6 flex flex-wrap items-center gap-3">
+    {email && (
+      <Link
+        href={email.href}
+        variant="plain"
+        class="inline-flex min-h-9 items-center gap-2 rounded-md bg-action px-3 text-sm font-semibold text-action-text hover:bg-action/90"
+      >
+        <SocialIcon icon="email" />
+        Email Matthew
+      </Link>
+    )}
+    {linkedin && (
+      <Link href={linkedin.href} variant="button">
+        <SocialIcon icon="linkedin" />
+        Connect on LinkedIn
+      </Link>
+    )}
+  </div>
+  <ul
+    aria-label="GitHub and résumé"
+    class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm"
+  >
+    {github && (
+      <li>
+        <Link href={github.href} variant="quiet">
+          <SocialIcon icon="github" /> GitHub
+        </Link>
+      </li>
+    )}
+    <li>
+      <ResumeDownload variant="quiet" />
+    </li>
+  </ul>
 </SiteLayout>

@@ -1,8 +1,9 @@
 ---
-import CaseStudyCard from '../../components/case-studies/CaseStudyCard.astro';
+import ContentCard from '../../components/ui/ContentCard.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getPublishedCaseStudies } from '../../lib/case-studies';
 
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const studies = await getPublishedCaseStudies();
 ---
 
@@ -11,7 +12,11 @@ const studies = await getPublishedCaseStudies();
     <ul class="mt-6 grid gap-stack">
       {studies.map(({ id, data }) => (
         <li>
-          <CaseStudyCard id={id} data={data} />
+          <ContentCard
+            id={`study-${id}`}
+            href={`${base}work/${id}/`}
+            data={data}
+          />
         </li>
       ))}
     </ul>

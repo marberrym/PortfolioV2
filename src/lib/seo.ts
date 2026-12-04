@@ -20,6 +20,10 @@ export const pages: Readonly<Record<string, PageMetadata | undefined>> = {
     description:
       'Read Matthew Marberry’s engineering case studies on platform architecture, data integrity, incident response, and applied AI.',
   },
+  '/blog/': {
+    description:
+      'Read Matthew Marberry’s articles on building, operating, and evolving software.',
+  },
   '/contact/': {
     description:
       'Contact Matthew Marberry by email or LinkedIn, browse his GitHub, or download his résumé.',
@@ -44,6 +48,15 @@ export function canonicalUrl(path: string, site: URL | undefined) {
   if (!site)
     throw new Error('Set the Astro site URL before building metadata.');
   return new URL(path, site).href;
+}
+
+export function escapeXml(value: string) {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
 }
 
 export function isIndexableBuild() {
