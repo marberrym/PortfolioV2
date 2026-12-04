@@ -1,14 +1,22 @@
 import type { APIRoute } from 'astro';
+import { getPublishedPosts } from '../lib/blog';
 import { getPublishedCaseStudies } from '../lib/case-studies';
-import { canonicalUrl, pages } from '../lib/seo';
+import { canonicalUrl, escapeXml, pages } from '../lib/seo';
 
 export const GET: APIRoute = async ({ site }) => {
   const routes = Object.keys(pages);
-  const studies = await getPublishedCaseStudies();
-  const urls = [...routes, ...studies.map(({ id }) => `/work/${id}/`)]
+  const [studies, posts] = await Promise.all([
+    getPublishedCaseStudies(),
+    getPublishedPosts(),
+  ]);
+  const urls = [
+    ...routes,
+    ...studies.map(({ id }) => `/work/${id}/`),
+    ...posts.map(({ data }) => `/blog/${data.slug}/`),
+  ]
     .map(
       (route) =>
-        `  <url><loc>${canonicalUrl(route, site).replaceAll('&', '&amp;')}</loc></url>`,
+        `  <url><loc>${escapeXml(canonicalUrl(route, site))}</loc></url>`,
     )
     .join('\n');
 

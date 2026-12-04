@@ -1,0 +1,43 @@
+---
+import BlogIndex from '../../../components/blog/BlogIndex.astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import {
+  getBlogTopics,
+  getPublishedPosts,
+  matchesTopic,
+  type BlogFacet,
+  type BlogPost,
+} from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const allPosts = await getPublishedPosts();
+  const facets = ['category', 'tag'] as const;
+  return facets.flatMap((facet) =>
+    getBlogTopics(allPosts, facet).map(([slug, label]) => ({
+      params: { facet, topic: slug },
+      props: {
+        label,
+        selected: { facet, slug },
+        allPosts,
+        posts: allPosts.filter((post) => matchesTopic(post, facet, slug)),
+      },
+    })),
+  );
+}
+
+interface Props {
+  label: string;
+  selected: { facet: BlogFacet; slug: string };
+  allPosts: BlogPost[];
+  posts: BlogPost[];
+}
+
+const { label, selected, allPosts, posts } = Astro.props;
+---
+
+<SiteLayout
+  heading={`${selected.facet === 'category' ? 'Category' : 'Tag'}: ${label}`}
+  noindex
+>
+  <BlogIndex {posts} {allPosts} {selected} />
+</SiteLayout>

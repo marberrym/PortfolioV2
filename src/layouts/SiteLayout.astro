@@ -12,6 +12,7 @@ interface Props {
   title?: string;
   description?: string;
   publishedAt?: string;
+  modifiedAt?: string;
   noindex?: boolean;
 }
 
@@ -20,6 +21,7 @@ const {
   title,
   description,
   publishedAt,
+  modifiedAt,
   noindex,
 } = Astro.props;
 
@@ -39,6 +41,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       title={title ?? Astro.props.heading}
       {description}
       {publishedAt}
+      {modifiedAt}
       {noindex}
     />
     <link rel="icon" href={`${base}favicon.ico`} sizes="16x16 32x32 48x48" />

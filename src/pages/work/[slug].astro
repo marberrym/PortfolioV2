@@ -1,4 +1,5 @@
 ---
+import '../../styles/prose.css';
 import { render, type CollectionEntry } from 'astro:content';
 import Link from '../../components/ui/Link.astro';
 import Tag from '../../components/ui/Tag.astro';
@@ -43,7 +44,7 @@ const dateLabel = new Intl.DateTimeFormat('en', {
         </li>
       ))}
     </ul>
-    <div class="study-body mt-8">
+    <div class="prose-body mt-8">
       <Content />
     </div>
     <div class="mt-8">
@@ -53,44 +54,3 @@ const dateLabel = new Intl.DateTimeFormat('en', {
     </div>
   </article>
 </SiteLayout>
-
-<style>
-  .study-body :global(h2) {
-    margin-block: 2rem 0.75rem;
-    font-size: 1.5rem;
-    font-weight: 600;
-  }
-
-  .study-body :global(h3) {
-    margin-block: 1.5rem 0.5rem;
-    font-size: 1.125rem;
-    font-weight: 600;
-  }
-
-  .study-body :global(p + p) {
-    margin-block-start: 1rem;
-  }
-
-  .study-body :global(p),
-  .study-body :global(li) {
-    line-height: 1.75;
-  }
-
-  .study-body :global(ul:not([class])),
-  .study-body :global(ol:not([class])) {
-    margin-block: 1rem;
-    padding-inline-start: 1.5rem;
-    list-style: revert;
-  }
-
-  .study-body :global(a:not([class])) {
-    color: var(--color-accent);
-    text-decoration: underline;
-  }
-
-  .study-body :global(pre) {
-    margin-block: 1rem;
-    overflow-x: auto;
-    padding: 1rem;
-  }
-</style>

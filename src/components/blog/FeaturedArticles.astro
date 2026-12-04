@@ -1,0 +1,26 @@
+---
+import { getPublishedPosts } from '../../lib/blog';
+import Link from '../ui/Link.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ArticleCards from './ArticleCards.astro';
+
+const posts = (await getPublishedPosts())
+  .filter(({ data }) => data.featured)
+  .slice(0, 3);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+{posts.length > 0 && (
+  <section
+    aria-labelledby="featured-articles"
+    class="mt-12 border-t border-divider pt-8 sm:mt-section sm:pt-10"
+  >
+    <SectionHeading id="featured-articles">Featured articles</SectionHeading>
+    <ArticleCards {posts} heading="h3" />
+    <p class="mt-6">
+      <Link href={`${base}blog/`} variant="button">
+        View all articles
+      </Link>
+    </p>
+  </section>
+)}

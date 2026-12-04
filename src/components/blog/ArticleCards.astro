@@ -1,0 +1,35 @@
+---
+import { articleDate, readingMinutes, type BlogPost } from '../../lib/blog';
+import ContentCard from '../ui/ContentCard.astro';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  posts: BlogPost[];
+  heading?: 'h2' | 'h3';
+}
+
+const { posts, heading = 'h2' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<ul class="mt-6 grid gap-3">
+  {posts.map(({ data, body }) => (
+    <li>
+      <ContentCard
+        id={`post-${data.slug}`}
+        href={`${base}blog/${data.slug}/`}
+        {data}
+        {heading}
+        icon="pen"
+      >
+        <Fragment slot="metadata">
+          <Tag>{data.category}</Tag>
+          <time datetime={data.date}>
+            {articleDate.format(new Date(data.date))}
+          </time>
+          <span>{readingMinutes(body)} min read</span>
+        </Fragment>
+      </ContentCard>
+    </li>
+  ))}
+</ul>

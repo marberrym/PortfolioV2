@@ -32,14 +32,33 @@ test('shows the biography and contact guidance on narrow screens', async ({
     main.getByRole('heading', { name: 'Contact', level: 1 }),
   ).toBeVisible();
   await expect(
-    main.getByText('For engineering roles or collaborations'),
+    main.getByText('I’m happy to talk about engineering roles', {
+      exact: false,
+    }),
   ).toBeVisible();
-  await expect(
-    main.getByRole('link', { name: 'Email', exact: true }),
-  ).toBeVisible();
+  const contactLinks = getVisibleSocialLinks();
+  for (const [name, icon] of [
+    ['Email Matthew', 'email'],
+    ['Connect on LinkedIn', 'linkedin'],
+    ['GitHub', 'github'],
+  ] as const) {
+    const destination = contactLinks.find((link) => link.icon === icon);
+    await expect(main.getByRole('link', { name, exact: true })).toHaveAttribute(
+      'href',
+      destination?.href ?? '',
+    );
+  }
+  await expect(main.getByRole('link').first()).toHaveAccessibleName(
+    'Email Matthew',
+  );
   await expect(
     main.getByRole('link', { name: 'Download résumé (PDF)' }),
   ).toBeVisible();
+  for (const name of ['GitHub', 'Download résumé (PDF)']) {
+    const link = main.getByRole('link', { name, exact: true });
+    await expect(link.locator('svg[aria-hidden="true"]')).toBeVisible();
+    await expect(link).toHaveCSS('text-decoration-line', 'none');
+  }
   expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBe(
     320,
   );
@@ -54,6 +73,7 @@ test('renders ordered, named profile links across the shared shell and contact p
   for (const route of ['/about/', '/contact/']) {
     await page.goto(route);
     for (const region of ['banner', 'main', 'contentinfo'] as const) {
+      if (route === '/contact/' && region === 'main') continue;
       const list = page
         .getByRole(region)
         .getByRole('list', { name: 'Professional links' });
