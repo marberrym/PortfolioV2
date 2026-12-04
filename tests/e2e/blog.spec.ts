@@ -115,3 +115,72 @@ test('keeps the comparison images available without JavaScript', async ({
     await expect(page.getByRole('img', { name })).toBeVisible();
   }
 });
+
+test.describe('touch comparison controls', () => {
+  test.use({
+    javaScriptEnabled: true,
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 390, height: 844 },
+  });
+
+  test('responds to horizontal drags while preserving vertical scrolling', async ({
+    browserName,
+    page,
+    context,
+  }) => {
+    test.skip(
+      browserName !== 'chromium',
+      'Touch gestures use the Chromium DevTools protocol.',
+    );
+    await page.goto('/blog/building-portfolio-v2/');
+    const slider = page.getByRole('slider', {
+      name: /Compare the original homepage/,
+    });
+    await slider.scrollIntoViewIfNeeded();
+    const bounds = await slider.boundingBox();
+    if (!bounds) throw new Error('Comparison slider is missing');
+    const x = bounds.x + bounds.width / 2;
+    const y = bounds.y + bounds.height / 2;
+    const input = await context.newCDPSession(page);
+
+    await input.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x, y }],
+    });
+    await input.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x: bounds.x + bounds.width * 0.8, y }],
+    });
+    await input.send('Input.dispatchTouchEvent', {
+      type: 'touchEnd',
+      touchPoints: [],
+    });
+    await expect
+      .poll(async () => Number(await slider.inputValue()))
+      .toBeGreaterThanOrEqual(78);
+
+    const initialScroll = await page.evaluate(() => window.scrollY);
+    const initialValue = await slider.inputValue();
+    await input.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x, y }],
+    });
+    await input.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x, y: y - 70 }],
+    });
+    await input.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x, y: y - 110 }],
+    });
+    await input.send('Input.dispatchTouchEvent', {
+      type: 'touchEnd',
+      touchPoints: [],
+    });
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(initialScroll);
+    await expect(slider).toHaveValue(initialValue);
+  });
+});

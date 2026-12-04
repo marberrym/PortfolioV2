@@ -30,6 +30,7 @@ const images = [
             {alt}
             loading="lazy"
             decoding="async"
+            draggable="false"
           />
         </div>
       ))}
@@ -58,7 +59,8 @@ const images = [
   class ImageComparison extends HTMLElement {
     connectedCallback() {
       const slider = this.querySelector('input');
-      if (!slider) return;
+      const surface = this.querySelector<HTMLElement>('.comparison-images');
+      if (!slider || !surface) return;
 
       const update = () => {
         const value = slider.valueAsNumber;
@@ -76,6 +78,42 @@ const images = [
       };
 
       this.oninput = update;
+      const setPosition = (clientX: number) => {
+        const { left, width } = surface.getBoundingClientRect();
+        slider.valueAsNumber = Math.round(
+          Math.min(100, Math.max(0, ((clientX - left) / width) * 100)),
+        );
+        update();
+      };
+
+      let startX = 0;
+      let startY = 0;
+      let dragging = false;
+      surface.onpointerdown = (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        startX = event.clientX;
+        startY = event.clientY;
+        dragging = event.pointerType === 'mouse';
+        surface.setPointerCapture(event.pointerId);
+        if (dragging) {
+          slider.focus({ preventScroll: true });
+          setPosition(event.clientX);
+        }
+      };
+      surface.onpointermove = (event) => {
+        if (!surface.hasPointerCapture(event.pointerId)) return;
+        const horizontal = Math.abs(event.clientX - startX);
+        const vertical = Math.abs(event.clientY - startY);
+        if (horizontal >= 5 && horizontal > vertical) dragging = true;
+        if (dragging) setPosition(event.clientX);
+      };
+      surface.onpointerup = (event) => {
+        if (!surface.hasPointerCapture(event.pointerId)) return;
+        if (dragging || Math.abs(event.clientY - startY) < 5) {
+          setPosition(event.clientX);
+        }
+      };
+
       update();
       this.dataset.ready = '';
       this.querySelectorAll<HTMLElement>('[hidden]').forEach((element) => {
@@ -116,6 +154,9 @@ const images = [
     overflow: hidden;
     border: 1px solid var(--color-control-border);
     border-radius: 0.5rem;
+    cursor: ew-resize;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
   }
 
   [data-ready] .comparison-images:has(input:focus-visible) {
@@ -145,21 +186,7 @@ const images = [
     height: 100%;
     margin: 0;
     opacity: 0;
-    appearance: none;
-    cursor: ew-resize;
-    touch-action: pan-y;
-  }
-
-  input::-webkit-slider-thumb {
-    appearance: none;
-    width: 2px;
-    height: 2px;
-  }
-
-  input::-moz-range-thumb {
-    width: 2px;
-    height: 2px;
-    border: 0;
+    pointer-events: none;
   }
 
   .divider:not([hidden]) {
