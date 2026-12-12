@@ -13,12 +13,14 @@
     "build": "astro build",
     "build:pages": "pnpm fonts:prepare && pnpm build",
     "fonts:prepare": "node scripts/prepare-satoshi.mjs",
+    "resume:generate": "node scripts/generate-resume.mjs",
     "preview": "astro preview",
     "lint": "eslint . --max-warnings 0",
     "format:check": "prettier --check .",
     "typecheck": "astro check",
     "test": "vitest run",
-    "test:e2e": "pnpm build && playwright test"
+    "test:e2e": "pnpm build && playwright test",
+    "test:e2e:pages": "pnpm build --base /PortfolioV2 && playwright test --config playwright.pages.config.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "6.0.3",

@@ -8,6 +8,16 @@ interface Props {
 }
 
 const { highlight, href } = Astro.props;
+const observedOn = highlight.observedOn;
+const monthOnly = observedOn?.length === 7;
+const observationLabel =
+  observedOn &&
+  new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    ...(monthOnly ? {} : { day: 'numeric' }),
+    timeZone: 'UTC',
+  }).format(new Date(monthOnly ? `${observedOn}-01` : observedOn));
 const label =
   highlight.kind === 'qualitative'
     ? highlight.label
@@ -19,12 +29,9 @@ const label =
     {href ? <Link href={href}>{label}</Link> : label}
   </p>
   <p class="mt-2 text-muted">{highlight.qualifier}</p>
-  {highlight.observedOn && (
-    <time
-      datetime={highlight.observedOn.dateTime}
-      class="mt-2 block text-sm text-muted"
-    >
-      {highlight.observedOn.label}
+  {observedOn && (
+    <time datetime={observedOn} class="mt-2 block text-sm text-muted">
+      {observationLabel}
     </time>
   )}
 </div>

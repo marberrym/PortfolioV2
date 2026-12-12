@@ -40,6 +40,19 @@ both light- and dark-mode colors. The monograms are 512 px wide, and the
 wordmarks are 1200 px wide. Keep the SVGs as the source for future exports.
 The PNGs preserve the source proportions and use lossless compression.
 
+## Email signature
+
+The [email signature logo](../public/brand/email-signature-logo.png) is a
+264 × 252 transparent PNG optimized for display at 96 px wide. The dark mark
+reads against light backgrounds, and its white outline defines the mark
+against dark backgrounds. Set the image width and preserve its proportions
+when adding it to a signature.
+
+The stable production address is
+`https://matthew-marberry.com/brand/email-signature-logo.png` after deployment.
+Astro copies the file directly into the build at
+`brand/email-signature-logo.png`, relative to the configured site base path.
+
 ## Provenance and approval
 
 - The installed Syncopate package includes the Apache 2.0 license. The artwork

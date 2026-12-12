@@ -53,12 +53,6 @@ test('links to the consent audit case study from the full Work card', async ({
       exact: false,
     }),
   ).toBeVisible();
-  const subscriptionUrl = await page
-    .getByRole('link', { name: 'shared subscription architecture' })
-    .evaluate((link) => (link as HTMLAnchorElement).href);
-  expect(new URL(subscriptionUrl).pathname).toBe(
-    '/work/multi-channel-subscription-architecture/',
-  );
   await page.getByRole('link', { name: 'Back to work' }).click();
   await expect(page).toHaveURL(/\/work\/$/);
 });

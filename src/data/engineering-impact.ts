@@ -1,7 +1,7 @@
 interface ImpactContext {
   label: string;
   qualifier: string;
-  observedOn?: { dateTime: string; label: string };
+  observedOn?: `${number}-${number}` | `${number}-${number}-${number}`;
 }
 
 export type ImpactHighlight = ImpactContext &
@@ -40,7 +40,7 @@ export const engineeringImpact = {
         kind: 'structural-count',
         value: 7,
         label: 'product areas',
-        qualifier: 'Adopted at 18 production code call sites.',
+        qualifier: 'Reached 18 production code call sites.',
       },
       {
         kind: 'qualitative',
@@ -75,12 +75,12 @@ export const engineeringImpact = {
         kind: 'rollout-coverage',
         value: 100,
         label: 'of applicable users',
-        qualifier: 'The assisted workflow reached this audience at rollout.',
+        qualifier: 'Rollout coverage for the assisted workflow.',
       },
       {
         kind: 'qualitative',
         label: 'Sustained adoption',
-        qualifier: 'Users could edit, confirm, or dismiss suggestions.',
+        qualifier: 'Use of the assisted workflow continued after rollout.',
       },
     ],
   },

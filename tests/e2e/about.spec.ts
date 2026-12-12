@@ -36,6 +36,15 @@ test('shows the five About sections and six principles without overflow', async 
           getComputedStyle(element).gridTemplateColumns.split(' ').length,
       ),
     ).toBe(columns);
+    const cards = philosophy.locator('li > div');
+    await expect(cards).toHaveCount(6);
+    for (const card of await cards.all()) {
+      await expect(card).toHaveCSS(
+        'padding-bottom',
+        width < 640 ? '12px' : '16px',
+      );
+      await expect(card.getByRole('paragraph')).toBeVisible();
+    }
     expect(
       await page.locator('body').evaluate((body) => body.scrollWidth),
     ).toBe(width);

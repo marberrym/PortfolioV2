@@ -38,9 +38,12 @@ pnpm typecheck
 pnpm test
 pnpm exec playwright install chromium
 pnpm test:e2e
+pnpm test:e2e:pages
 ```
 
-The browser test builds the static output and serves it on localhost. On a fresh
+The browser tests build static output and serve it on localhost. The Pages
+check builds with the `/PortfolioV2` base path and tests case study navigation.
+Rerun `pnpm build` afterward to restore the root-path build for local preview. On a fresh
 Linux CI runner, use `pnpm exec playwright install --with-deps chromium`.
 
 ## Preview and release

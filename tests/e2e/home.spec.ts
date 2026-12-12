@@ -101,17 +101,49 @@ test('shows technical expertise below the hero and links to career evidence', as
   );
 
   const cards = expertise.locator('details');
-  for (const width of [640, 1280]) {
+  const measureHeights = () =>
+    cards.evaluateAll((elements) =>
+      elements.map((element) => element.getBoundingClientRect().height),
+    );
+  for (const width of [375, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
+    const toggles = cards.locator('summary');
     for (const card of await cards.all()) {
-      if ((await card.getAttribute('open')) === null) {
+      if ((await card.getAttribute('open')) !== null) {
         await card.locator('summary').click();
       }
     }
-    const heights = await cards.evaluateAll((elements) =>
-      elements.map((element) => element.getBoundingClientRect().height),
-    );
-    expect(new Set(heights).size).toBe(1);
+    await expect(cards.locator('p:visible')).toHaveCount(0);
+    const collapsedHeights = await measureHeights();
+
+    await toggles.first().click();
+    await expect(cards.locator('p:visible')).toHaveCount(1);
+    const partialHeights = await measureHeights();
+    expect(partialHeights[0]).toBeGreaterThan(collapsedHeights[0]);
+    expect(partialHeights.slice(1)).toEqual(collapsedHeights.slice(1));
+
+    for (const toggle of (await toggles.all()).slice(1)) {
+      await toggle.click();
+    }
+    await expect(cards.locator('p:visible')).toHaveCount(4);
+    if (width >= 640) {
+      expect(new Set(await measureHeights()).size).toBe(1);
+    }
+    expect(
+      await cards.evaluateAll((elements) =>
+        elements.every((element) => {
+          const content = element.querySelector('p');
+          return (
+            content &&
+            content.getBoundingClientRect().bottom <=
+              element.getBoundingClientRect().bottom
+          );
+        }),
+      ),
+    ).toBe(true);
+    expect(
+      await page.locator('body').evaluate((body) => body.scrollWidth),
+    ).toBe(width);
   }
 
   await expertise.getByRole('link', { name: 'View experience' }).click();
