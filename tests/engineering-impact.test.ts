@@ -61,6 +61,24 @@ describe('engineering impact', () => {
     },
   );
 
+  test('preserves the observation date in the homepage card without an inner link', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(ImpactHighlight, {
+      props: {
+        studyTitle: 'Example study',
+        highlight: {
+          kind: 'qualitative',
+          label: 'Example outcome',
+          qualifier: 'Example qualifier.',
+          observedOn: '2000-01',
+        },
+      },
+    });
+    expect(html).toContain('datetime="2000-01"');
+    expect(html).toContain('January 2000');
+    expect(html).not.toContain('href=');
+  });
+
   test('keeps a qualitative highlight usable without a link', async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(ImpactHighlight, {

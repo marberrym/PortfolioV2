@@ -19,7 +19,9 @@ Use `published` only after disclosure and copy approval. The Work index and stat
 
 Use `date` for the case study's publication date. Add `timeframe` only when the period of work is verified and approved for disclosure. A year or month range is appropriate when the evidence has limited precision.
 
-Use `workPeriodEnd` for the latest verified and approved year or month covered by the study, in `YYYY` or `YYYY-MM` format. Work sorts newest first by that field, and Home shows the first three. A year-only entry follows month-specific entries in the same year. Publication date breaks ties.
+Use `workPeriodEnd` for the latest verified and approved year or month covered by the study, in `YYYY` or `YYYY-MM` format. Work sorts newest first by that field. A year-only entry follows month-specific entries in the same year. Publication date breaks ties.
+
+Home features the approved studies selected in `HomeCaseStudies.astro` in editorial order. Each card uses the published title and the first highlight from `src/data/engineering-impact.ts`. Remove a study from the selection before withdrawing it. The build fails if a selected route has no published study.
 
 The layout uses the title as the page's H1 and displays the description before the body. Start the body with H2 headings in this order:
 

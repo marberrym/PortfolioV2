@@ -6,9 +6,10 @@ interface Props {
   highlight: ImpactHighlight;
   href?: string;
   compact?: boolean;
+  studyTitle?: string;
 }
 
-const { highlight, href, compact } = Astro.props;
+const { highlight, href, compact, studyTitle } = Astro.props;
 const observedOn = highlight.observedOn;
 const monthOnly = observedOn?.length === 7;
 const observationLabel =
@@ -25,7 +26,20 @@ const label =
     : `${highlight.value}${highlight.kind === 'rollout-coverage' ? '%' : ''} ${highlight.label}`;
 ---
 
-{compact ? (
+{studyTitle ? (
+  <>
+    <p class="text-2xl font-semibold tracking-tight text-action">{label}</p>
+    <h3 class="mt-3 text-lg font-semibold group-focus-visible:underline">
+      {studyTitle}
+    </h3>
+    <p class="mt-auto pt-3 text-muted">{highlight.qualifier}</p>
+    {observedOn && (
+      <time datetime={observedOn} class="mt-2 text-sm text-muted">
+        {observationLabel}
+      </time>
+    )}
+  </>
+) : compact ? (
   <span>
     <strong class="font-semibold text-foreground">{label}</strong> —{' '}
     {highlight.qualifier}
