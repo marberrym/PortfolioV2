@@ -85,3 +85,11 @@ export const engineeringImpact = {
     ],
   },
 } satisfies Record<string, CaseStudyImpact>;
+
+export function getStudyHighlights(slug: string): readonly ImpactHighlight[] {
+  return (
+    Object.values(engineeringImpact).find(
+      (study) => study.route === `work/${slug}/`,
+    )?.highlights ?? []
+  );
+}
