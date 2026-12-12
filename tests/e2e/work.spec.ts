@@ -22,7 +22,7 @@ test('links to the consent audit case study from the full Work card', async ({
   await page.goto('/work/');
   const card = page.getByRole('link', { name: title });
   await expect(card).toHaveAccessibleName(
-    /^Making consent changes auditable in a legacy platform I led the legacy-platform work/,
+    /^Making consent changes auditable in a legacy platform I co-designed and implemented audit infrastructure/,
   );
   const cardTitle = card.getByRole('heading', { name: title });
   await expect(card).toHaveCSS('text-decoration-line', 'none');
@@ -34,7 +34,9 @@ test('links to the consent audit case study from the full Work card', async ({
     ),
   ).toBe(1);
   await card
-    .getByText('I led the legacy-platform work', { exact: false })
+    .getByText('I co-designed and implemented audit infrastructure', {
+      exact: false,
+    })
     .click();
   await expect(page).toHaveURL(/\/work\/consent-audit\/$/);
   await expect(
@@ -45,6 +47,11 @@ test('links to the consent audit case study from the full Work card', async ({
   ).toBeVisible();
   await expect(
     page.getByText('Work timeframe: August–November 2026'),
+  ).toBeVisible();
+  await expect(
+    page.getByText('We consolidated six legacy deletion paths', {
+      exact: false,
+    }),
   ).toBeVisible();
   await page.getByRole('link', { name: 'Back to work' }).click();
   await expect(page).toHaveURL(/\/work\/$/);

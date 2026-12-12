@@ -1,0 +1,117 @@
+@page {
+  size: letter;
+  margin: 0.5in 0.625in;
+}
+
+body {
+  margin: 0;
+  color: #0b0f14;
+  font:
+    14px/18.5px 'DejaVu Sans',
+    Arial,
+    sans-serif;
+}
+
+@media screen {
+  body {
+    max-width: 696px;
+    margin: 0 auto;
+    padding: 48px min(60px, 7vw);
+  }
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+header {
+  padding-bottom: 13px;
+  border-bottom: 2px solid #2459b8;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.identity img {
+  flex: none;
+}
+
+h1 {
+  font-size: 33.33px;
+  line-height: 1.1;
+}
+
+.identity p {
+  margin-top: 4px;
+  color: #344152;
+  font-size: 14.67px;
+}
+
+address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 15px;
+  margin-top: 13px;
+  font-size: 12px;
+  font-style: normal;
+}
+
+a {
+  color: #2459b8;
+}
+
+h2 {
+  margin: 14px 0 7px;
+  color: #2459b8;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.09em;
+  line-height: 17px;
+  text-transform: uppercase;
+}
+
+h3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  font-size: 14.67px;
+}
+
+h3:not(:first-of-type) {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #cbd5e1;
+}
+
+h3 span {
+  color: #344152;
+  font-size: 12.67px;
+  font-weight: normal;
+}
+
+.role {
+  margin-bottom: 4px;
+  color: #344152;
+  font-size: 13.33px;
+}
+
+ul {
+  padding-left: 17px;
+}
+
+ul:not(.education) > li + li {
+  margin-top: 2px;
+}
+
+.education {
+  padding-left: 0;
+  list-style: none;
+}

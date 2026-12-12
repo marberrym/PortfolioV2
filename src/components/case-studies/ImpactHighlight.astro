@@ -1,0 +1,37 @@
+---
+import type { ImpactHighlight } from '../../data/engineering-impact';
+import Link from '../ui/Link.astro';
+
+interface Props {
+  highlight: ImpactHighlight;
+  href?: string;
+}
+
+const { highlight, href } = Astro.props;
+const observedOn = highlight.observedOn;
+const monthOnly = observedOn?.length === 7;
+const observationLabel =
+  observedOn &&
+  new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    ...(monthOnly ? {} : { day: 'numeric' }),
+    timeZone: 'UTC',
+  }).format(new Date(monthOnly ? `${observedOn}-01` : observedOn));
+const label =
+  highlight.kind === 'qualitative'
+    ? highlight.label
+    : `${highlight.value}${highlight.kind === 'rollout-coverage' ? '%' : ''} ${highlight.label}`;
+---
+
+<div class="rounded-lg border border-divider bg-panel p-stack">
+  <p class="text-lg font-semibold text-foreground">
+    {href ? <Link href={href}>{label}</Link> : label}
+  </p>
+  <p class="mt-2 text-muted">{highlight.qualifier}</p>
+  {observedOn && (
+    <time datetime={observedOn} class="mt-2 block text-sm text-muted">
+      {observationLabel}
+    </time>
+  )}
+</div>

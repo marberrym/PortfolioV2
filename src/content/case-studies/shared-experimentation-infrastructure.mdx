@@ -1,6 +1,6 @@
 ---
 title: 'Building experimentation infrastructure that outlasts the experiment'
-description: 'I led the engineering for a product experiment and built a shared way to determine eligibility, render the right experience, and retire the experiment cleanly.'
+description: 'I was the primary architect and implementer of shared experimentation infrastructure adopted at 18 code call sites across seven product areas.'
 date: '2026-12-03'
 timeframe: 'February–June 2026'
 workPeriodEnd: '2026-06'
@@ -14,7 +14,7 @@ The product needed to test a new experience for a subset of users. An experiment
 
 ## Ownership
 
-I owned engineering for the experiment and built the shared logic that determined eligibility and exposed the information the interface needed to render. I partnered with another team on experiment design and handled the engineering cleanup when the experiment ended.
+I led engineering for the original experiment and designed and implemented the shared logic that determined eligibility and exposed the information the interface needed to render. I partnered with another team on experiment design and handled the engineering cleanup when the experiment ended.
 
 ## Decisions and tradeoffs
 
@@ -26,7 +26,7 @@ I built a way to exercise different variants during development so engineers cou
 
 ## Impact
 
-I removed the temporary variant code when the experiment ended. The shared eligibility logic stayed in use, giving future experiments a common way to check eligibility before assigning a variant.
+The original experiment did not win, so I removed its temporary variant code. The shared eligibility and assignment infrastructure stayed in use and reached 18 production code call sites across seven product areas. Some teams adopted it independently. I helped others integrate it incrementally so they could verify behavior as they migrated.
 
 ## Retrospective
 

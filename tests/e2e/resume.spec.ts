@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
 for (const route of ['/', '/about/', '/experience/', '/contact/']) {
@@ -15,6 +16,13 @@ for (const route of ['/', '/about/', '/experience/', '/contact/']) {
 
     const response = await request.get(download.url());
     expect(response.ok()).toBe(true);
-    expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    const source = await readFile(
+      new URL(
+        '../../public/resume/matthew-marberry-resume.pdf',
+        import.meta.url,
+      ),
+    );
+    expect(source.subarray(0, 5).toString()).toBe('%PDF-');
+    expect(await readFile(await download.path())).toEqual(source);
   });
 }

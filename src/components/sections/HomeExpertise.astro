@@ -26,7 +26,7 @@ const areas = [
     title: 'Technical leadership',
     icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4m-2-12a4 4 0 0 1 0 8M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
     description:
-      'At Tensure, I helped shape the engineering roadmap and coordinated staged releases. I also helped design the technical interview process for engineering hires in India and conducted interviews as part of that process.',
+      'I set technical direction and mentor engineers through onboarding, design reviews, and day-to-day collaboration. I help teammates build their engineering judgment and take ownership of their work.',
   },
 ] as const;
 ---
@@ -38,10 +38,10 @@ const areas = [
   <SectionHeading id="expertise-heading">
     Technical expertise and leadership
   </SectionHeading>
-  <ul class="mt-6 grid items-start gap-3 sm:grid-cols-2">
+  <ul class="expertise-cards mt-6 grid items-start gap-3 sm:grid-cols-2">
     {areas.map(({ title, description, icon }) => (
       <li>
-        <details class="group min-h-0 rounded-lg border border-control bg-panel open:border-action sm:open:min-h-80 lg:open:min-h-50">
+        <details class="group min-h-0 rounded-lg border border-control bg-panel open:border-action">
           <summary class="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-lg p-3 text-base font-semibold hover:text-action [&::-webkit-details-marker]:hidden">
             <span class="grid size-9 shrink-0 place-items-center rounded-md bg-background text-action">
               <svg
@@ -88,9 +88,7 @@ const areas = [
     @supports (interpolate-size: allow-keywords) and selector(::details-content) {
       details {
         interpolate-size: allow-keywords;
-        transition:
-          min-height 240ms ease,
-          border-color 240ms ease;
+        transition: border-color 240ms ease;
       }
 
       details::details-content {
