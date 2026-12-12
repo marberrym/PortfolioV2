@@ -56,23 +56,19 @@ artifact from the successful Actions run, then serve its directory on loopback.
 python3 -m http.server 4321 --bind 127.0.0.1 --directory portfolio-static-preview
 ```
 
-Open <http://127.0.0.1:4321/>. The foundation page includes a `noindex` directive.
+Open <http://127.0.0.1:4321/>. The preview includes a `noindex` directive.
 The PR workflow uses read-only repository permissions.
 
-### Shareable GitHub Pages preview
+### GitHub Pages review builds
 
-The **Portfolio Pages preview** workflow is manual. After it is on `main`, open
-**Actions → Portfolio Pages preview → Run workflow**. Leave **Publish to the
-Portfolio V2 GitHub Pages preview** off to download a build artifact.
+PortfolioV2 serves the production domain. Keep the custom domain and Pages
+settings intact. For a subpath review, run **Portfolio Pages preview** with
+publishing off and serve the extracted artifact under `/PortfolioV2/`. For a
+root-path release rehearsal, run **Portfolio Pages production** with the
+confirmation field blank. Review the resulting artifact locally.
 
-To publish the preview, set **Settings → Pages → Source** to **GitHub Actions**
-on `marberrym/PortfolioV2`, leave its custom domain empty, and run the workflow
-from `main` with the publish option on. The deployment checks that its
-destination is <https://marberrym.github.io/PortfolioV2/>. The build uses the
-`/PortfolioV2` base path and retains `noindex`.
-
-The deployed preview is public. Production publishing is reserved for the
-owner-approved cutover in POR-37.
+See the [December QA record and release checklist](docs/december-release.md)
+for production verification and rollback. Publishing requires owner approval.
 
 ## Site shell
 
@@ -105,8 +101,8 @@ crawlers to read that directive and omits the sitemap hint. The sitemap lists
 canonical URLs for the approved production routes and published case studies.
 The 404 page is excluded.
 
-After production cutover is authorized, set `PORTFOLIO_INDEXABLE=1` for the
-production build, using the root base path. Subpath builds retain `noindex`
+For an approved production build, set `PORTFOLIO_INDEXABLE=1` and use the
+root base path. Subpath builds retain `noindex`
 even with that flag. Verify production canonicals, the public social image,
 `robots.txt`, and `sitemap.xml` before submitting the sitemap in Search Console.
 

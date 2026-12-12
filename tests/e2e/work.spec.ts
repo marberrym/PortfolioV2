@@ -70,9 +70,7 @@ test('excludes the withdrawn incident study from public routes and discovery', a
   expect(await (await request.get('/sitemap.xml')).text()).not.toContain(route);
 });
 
-test('orders case studies by work period and shows the latest three on Home', async ({
-  page,
-}) => {
+test('orders case studies by work period on Work', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/work/');
   const studyLinks = page.getByRole('main').getByRole('list').getByRole('link');
@@ -88,30 +86,45 @@ test('orders case studies by work period and shows the latest three on Home', as
   expect(
     workOrder.filter((href) => knownOrder.some((known) => known === href)),
   ).toEqual(knownOrder);
-
-  await page.goto('/');
-  const selected = page.getByRole('region', { name: 'Selected case studies' });
-  await expect(selected.locator('li p')).toHaveCount(0);
-  const cards = selected.getByRole('list').getByRole('link');
-  await expect(cards).toHaveCount(Math.min(3, workOrder.length));
-  expect(
-    await cards.evaluateAll((links) =>
-      links.map((link) => link.getAttribute('href')),
-    ),
-  ).toEqual(workOrder.slice(0, 3));
-  expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBe(
-    375,
-  );
-
-  const firstTitle = await cards.first().getByRole('heading').textContent();
-  await cards.first().click();
-  await expect(
-    page.getByRole('heading', { name: firstTitle ?? '', level: 1 }),
-  ).toBeVisible();
-  await page.goto('/');
-  await selected.getByRole('link', { name: 'View all case studies' }).click();
-  await expect(page).toHaveURL(/\/work\/$/);
 });
+
+for (const width of [320, 768, 1440]) {
+  test(`aligns homepage impact cards at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const cards = page
+      .getByRole('region', { name: 'Engineering impact' })
+      .getByRole('listitem');
+    await expect(cards).toHaveCount(4);
+    const boxes = await cards.evaluateAll((items) =>
+      items.map((item) => {
+        const card = item.querySelector('a');
+        if (!card) throw new Error('Missing study link');
+        const { x, y, width, height } = card.getBoundingClientRect();
+        return {
+          x,
+          y,
+          width,
+          height,
+          full:
+            width === item.getBoundingClientRect().width &&
+            height === item.getBoundingClientRect().height,
+        };
+      }),
+    );
+    expect(
+      boxes.every((box) => box.full && box.height === boxes[0].height),
+    ).toBe(true);
+    expect(new Set(boxes.map((box) => box.x)).size).toBe(width === 320 ? 1 : 2);
+    expect(new Set(boxes.map((box) => box.y)).size).toBe(width === 320 ? 4 : 2);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  });
+}
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`keeps qualified highlights accessible from cards through details in ${colorScheme} mode`, async ({
@@ -124,7 +137,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     });
     await page.goto('/');
     const selected = page.getByRole('region', {
-      name: 'Selected case studies',
+      name: 'Engineering impact',
     });
     await expect(
       selected.getByRole('link', { name: /6 legacy deletion paths/ }),

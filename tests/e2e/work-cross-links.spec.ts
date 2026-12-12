@@ -62,3 +62,62 @@ test('navigates between consent and subscription studies and returns to Work', a
   ).toBeVisible();
   await expect(main.getByRole('link', { name: subscription })).toBeVisible();
 });
+
+test('links all four homepage impact highlights to their supporting studies', async ({
+  page,
+  baseURL,
+}) => {
+  await page.goto('./');
+  const impact = page.getByRole('region', { name: 'Engineering impact' });
+  await expect(impact).toHaveCount(1);
+  await expect(
+    page.getByRole('heading', { name: 'Selected case studies' }),
+  ).toHaveCount(0);
+  const links = impact.getByRole('list').getByRole('link');
+  await expect(links).toHaveCount(4);
+  for (const [label, qualifier, slug] of [
+    [
+      '6 legacy deletion paths',
+      'Consolidated into one audited operation.',
+      'consent-audit',
+    ],
+    [
+      '7 product areas',
+      'Reached 18 production code call sites.',
+      'shared-experimentation-infrastructure',
+    ],
+    [
+      '3 channels',
+      'Share one subscription layer and preserve consent semantics.',
+      'multi-channel-subscription-architecture',
+    ],
+    [
+      '100% of applicable users',
+      'Rollout coverage for the assisted workflow.',
+      'ai-assisted-data-intelligence',
+    ],
+  ]) {
+    const link = links.filter({ hasText: label });
+    const title = await link.getByRole('heading', { level: 3 }).innerText();
+    await expect(link).toHaveAccessibleName(`${label} ${title} ${qualifier}`);
+    await expect(link.locator('a, button')).toHaveCount(0);
+    const url = new URL(`work/${slug}/`, baseURL);
+    await expect(link).toHaveAttribute('href', url.pathname);
+    await expect(
+      impact.getByRole('listitem').filter({ hasText: label }),
+    ).toContainText(qualifier);
+    await link.focus();
+    await expect(link).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(url.href);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    await expect(
+      page.getByRole('list', { name: 'Impact highlights' }),
+    ).toContainText(qualifier);
+    await page.goBack();
+  }
+  const all = page.getByRole('link', { name: 'View all case studies' });
+  await expect(all).toHaveCount(1);
+  await impact.getByRole('link', { name: 'View all case studies' }).click();
+  await expect(page).toHaveURL(new URL('work/', baseURL).href);
+});
