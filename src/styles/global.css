@@ -96,3 +96,17 @@
     scale: 1.03;
   }
 }
+
+@media (min-width: 40rem) {
+  .expertise-cards:not(:has(details:not([open]))) {
+    grid-auto-rows: 1fr;
+  }
+
+  .expertise-cards > li:has(> details[open]) {
+    align-self: stretch;
+  }
+
+  .expertise-cards > li > details[open] {
+    height: 100%;
+  }
+}
