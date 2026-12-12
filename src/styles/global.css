@@ -47,6 +47,9 @@
   --color-border: light-dark(#cbd5e1, #344152);
   --color-focus: var(--color-accent);
   --color-logo: var(--color-text);
+  --color-portrait-center: light-dark(#fafafa, #52525b);
+  --color-portrait-midpoint: light-dark(#e4e4e7, #27272a);
+  --color-portrait-edge: light-dark(#a1a1aa, #18181b);
 }
 
 :root[data-theme='light'] {
@@ -62,12 +65,34 @@
   outline-offset: 4px;
 }
 
+.portrait-studio {
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    var(--color-portrait-center) 0%,
+    var(--color-portrait-midpoint) 50%,
+    var(--color-portrait-edge) 100%
+  );
+}
+
+@media (hover: hover) {
+  .hero-primary-cta:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--color-accent) 86%,
+      var(--color-text)
+    );
+  }
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .portrait-frame > img {
+  .hero-portrait,
+  .portrait-studio > img {
+    transform-origin: center bottom;
     transition: scale 250ms ease-out;
   }
 
-  .portrait-frame:hover > img {
-    scale: 1.035;
+  .hero-portrait:hover,
+  .portrait-studio:hover > img {
+    scale: 1.03;
   }
 }
