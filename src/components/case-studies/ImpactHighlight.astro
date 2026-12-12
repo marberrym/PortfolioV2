@@ -1,0 +1,30 @@
+---
+import type { ImpactHighlight } from '../../data/engineering-impact';
+import Link from '../ui/Link.astro';
+
+interface Props {
+  highlight: ImpactHighlight;
+  href?: string;
+}
+
+const { highlight, href } = Astro.props;
+const label =
+  highlight.kind === 'qualitative'
+    ? highlight.label
+    : `${highlight.value}${highlight.kind === 'rollout-coverage' ? '%' : ''} ${highlight.label}`;
+---
+
+<div class="rounded-lg border border-divider bg-panel p-stack">
+  <p class="text-lg font-semibold text-foreground">
+    {href ? <Link href={href}>{label}</Link> : label}
+  </p>
+  <p class="mt-2 text-muted">{highlight.qualifier}</p>
+  {highlight.observedOn && (
+    <time
+      datetime={highlight.observedOn.dateTime}
+      class="mt-2 block text-sm text-muted"
+    >
+      {highlight.observedOn.label}
+    </time>
+  )}
+</div>

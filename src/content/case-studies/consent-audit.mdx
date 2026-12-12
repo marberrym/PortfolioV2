@@ -1,6 +1,6 @@
 ---
 title: 'Making consent changes auditable in a legacy platform'
-description: 'I led the legacy-platform work in a cross-team effort to make consent changes auditable. The design focused on keeping a change and its audit record consistent, with validation built into the rollout plan.'
+description: 'I co-designed and implemented audit infrastructure for high-volume consent write paths in a legacy platform. The design keeps consent changes and their audit records consistent in production.'
 date: '2026-12-02'
 timeframe: 'August–November 2026'
 workPeriodEnd: '2026-11'
@@ -14,7 +14,7 @@ A consent change has two jobs. It updates the current state, and it leaves a his
 
 ## Ownership
 
-I led the design and implementation within the legacy platform. I wrote up the design for review, revised it based on architectural feedback, and planned how to validate and introduce the change. The wider consent initiative was a cross-team effort.
+I co-designed and implemented the audit infrastructure within the legacy platform as part of a cross-team consent initiative. I wrote the design for review, incorporated architectural feedback, and planned how to validate and introduce the change.
 
 ## Decisions and tradeoffs
 
@@ -24,11 +24,11 @@ Architectural review changed part of my original design. I incorporated that fee
 
 ## Testing and rollout
 
-I used pre-production testing to check that the existing consent paths produced the expected audit behavior. I planned a staged rollout and the monitoring to go with it, so the team could evaluate behavior before expanding exposure.
+Pre-production tests checked that the consent paths in scope produced the expected audit behavior. The rollout used monitoring and staged exposure as guardrails so the team could evaluate behavior before expanding coverage.
 
 ## Impact
 
-In pre-production, the consent paths in scope produced the expected audit behavior. That gave the team a way to verify audit coverage before a broader rollout.
+The audit infrastructure is live on high-volume consent write paths. We consolidated six legacy deletion paths into one audited operation, so those paths share the same audit behavior. The audit work built on extension points in the [shared subscription architecture](../multi-channel-subscription-architecture/) without requiring a significant redesign.
 
 ## Retrospective
 

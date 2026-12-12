@@ -1,0 +1,79 @@
+@page {
+  size: letter;
+  margin: 0.5in 0.6in;
+}
+
+body {
+  max-width: 7.3in;
+  margin: 0 auto;
+  color: #17202a;
+  font:
+    10.5pt/1.35 Arial,
+    sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h1 {
+  font-size: 25pt;
+  line-height: 1.1;
+}
+
+header p {
+  margin-top: 3pt;
+}
+
+address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3pt 12pt;
+  margin-top: 4pt;
+  font-style: normal;
+}
+
+a {
+  color: #2459b8;
+}
+
+h2 {
+  margin: 9pt 0 4pt;
+  border-bottom: 1px solid #cbd5e1;
+  font-size: 11pt;
+  text-transform: uppercase;
+}
+
+h3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2pt 8pt;
+  margin-top: 5pt;
+  font-size: 10.5pt;
+}
+
+h3 span {
+  font-weight: normal;
+}
+
+.role {
+  font-weight: bold;
+}
+
+ul {
+  padding-left: 13pt;
+}
+
+li + li {
+  margin-top: 2pt;
+}
+
+.education {
+  padding-left: 0;
+  list-style: none;
+}

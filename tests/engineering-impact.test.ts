@@ -1,0 +1,32 @@
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { describe, expect, test } from 'vitest';
+import ImpactHighlight from '../src/components/case-studies/ImpactHighlight.astro';
+import { engineeringImpact } from '../src/data/engineering-impact';
+
+describe('engineering impact', () => {
+  test('renders applicable-user rollout with its qualifier and case study link', async () => {
+    const container = await AstroContainer.create();
+    const workflow = engineeringImpact.assistedWorkflow;
+    const html = await container.renderToString(ImpactHighlight, {
+      props: {
+        highlight: workflow.highlights[0],
+        href: `/${workflow.route}`,
+      },
+    });
+
+    expect(html).toContain('100% of applicable users');
+    expect(html).toContain('at rollout.');
+    expect(html).toContain('href="/work/ai-assisted-data-intelligence/"');
+  });
+
+  test('keeps a qualitative highlight usable without a link', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(ImpactHighlight, {
+      props: { highlight: engineeringImpact.subscriptions.highlights[1] },
+    });
+
+    expect(html).toContain('Architecture reuse');
+    expect(html).toContain('without a significant redesign');
+    expect(html).not.toContain('href=');
+  });
+});

@@ -1,6 +1,6 @@
 ---
 title: 'Designing subscription logic for more than one channel'
-description: 'I led the architecture and refactoring for a shared subscription layer. The work made it easier to extend an existing platform while preserving the consent behavior that users and teams relied on.'
+description: 'I led the architecture and implementation of a subscription layer shared across three channels. The design preserved consent semantics and gave later audit work a place to extend the platform.'
 date: '2026-12-03'
 timeframe: 'June–September 2025'
 workPeriodEnd: '2025-09'
@@ -14,7 +14,7 @@ Similar subscription rules lived in several places, which made changes harder to
 
 ## Ownership
 
-I owned the shared subscription design and the refactoring that moved existing update paths toward it. I collaborated on the broader initiative and carried parts of the migration through testing and release.
+I was the primary architect and implementer of the shared subscription layer and led the refactoring that moved existing update paths toward it. I collaborated on the broader initiative and carried parts of the migration through testing and release.
 
 ## Decisions and tradeoffs
 
@@ -28,7 +28,7 @@ I used unit tests to cover the updated behavior and introduced changes in stages
 
 ## Impact
 
-I retired superseded interfaces where the migration was complete. That left fewer channel-specific paths to maintain, while preserving the distinction between someone who had never opted in and someone who had opted out.
+Three channels now share one subscription layer on high-volume contact write paths. The layer preserves the distinction between someone who has never opted in and someone who has opted out. The [consent audit work](../consent-audit/) later built on the existing extension points without a significant redesign.
 
 ## Retrospective
 
