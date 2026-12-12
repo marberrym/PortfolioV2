@@ -1,6 +1,10 @@
 # Portfolio V2 production cutover
 
-## Current configuration
+> Historical record of the initial transfer. PortfolioV2 now serves the production
+> domain. For subsequent releases use the [release checklist](december-release.md).
+> Do not repeat the domain transfer for a content release.
+
+## Configuration before the initial transfer
 
 - `marberrym/LivePortfolio` serves `matthew-marberry.com` from `master` at the repository root. The archived revision is `daa00c0f694af3d184c67803d666e8ca7c01d629`.
 - `marberrym/PortfolioV2` serves the shareable preview under `/PortfolioV2/`. Its manual Pages workflow checks the preview destination and builds with indexing disabled.
