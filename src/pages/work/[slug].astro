@@ -1,4 +1,6 @@
 ---
+import { getStudyHighlights } from '../../data/engineering-impact';
+import ImpactHighlight from '../../components/case-studies/ImpactHighlight.astro';
 import '../../styles/prose.css';
 import { render, type CollectionEntry } from 'astro:content';
 import Link from '../../components/ui/Link.astro';
@@ -19,6 +21,7 @@ interface Props {
 }
 
 const { study } = Astro.props;
+const highlights = getStudyHighlights(study.id);
 const { Content } = await render(study);
 const { title, description, date, timeframe, tags } = study.data;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -44,6 +47,18 @@ const dateLabel = new Intl.DateTimeFormat('en', {
         </li>
       ))}
     </ul>
+    {highlights.length > 0 && (
+      <ul
+        aria-label="Impact highlights"
+        class="mt-6 grid auto-rows-fr gap-3 sm:grid-cols-2"
+      >
+        {highlights.map((highlight) => (
+          <li>
+            <ImpactHighlight {highlight} />
+          </li>
+        ))}
+      </ul>
+    )}
     <div class="prose-body mt-8">
       <Content />
     </div>

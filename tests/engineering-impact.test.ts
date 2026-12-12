@@ -1,6 +1,8 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, test } from 'vitest';
 import ImpactHighlight from '../src/components/case-studies/ImpactHighlight.astro';
+import StudyCard from '../src/components/case-studies/StudyCard.astro';
+import ContentCard from '../src/components/ui/ContentCard.astro';
 import { engineeringImpact } from '../src/data/engineering-impact';
 
 describe('engineering impact', () => {
@@ -32,14 +34,17 @@ describe('engineering impact', () => {
   });
 
   test.each([
-    ['2000-01', 'January 2000'],
-    ['2000-01-02', 'January 2, 2000'],
+    ['2000-01', 'January 2000', false],
+    ['2000-01', 'January 2000', true],
+    ['2000-01-02', 'January 2, 2000', false],
+    ['2000-01-02', 'January 2, 2000', true],
   ] as const)(
-    'formats a confirmed date %s as %s',
-    async (observedOn, label) => {
+    'formats a confirmed date %s as %s (compact %s)',
+    async (observedOn, label, compact) => {
       const container = await AstroContainer.create();
       const html = await container.renderToString(ImpactHighlight, {
         props: {
+          compact,
           highlight: {
             kind: 'qualitative',
             label: 'Example highlight',
@@ -67,3 +72,27 @@ describe('engineering impact', () => {
     expect(html).not.toContain('href=');
   });
 });
+
+test.each([false, true])(
+  'preserves the original card without highlights (compact %s)',
+  async (compact) => {
+    const container = await AstroContainer.create();
+    const study = {
+      id: 'example',
+      data: { title: 'Example study', description: 'Study description.' },
+    };
+    const actual = await container.renderToString(StudyCard, {
+      props: { study, compact },
+    });
+    const original = await container.renderToString(ContentCard, {
+      props: {
+        id: 'study-example',
+        href: '/work/example/',
+        data: study.data,
+        heading: compact ? 'h3' : 'h2',
+        compact,
+      },
+    });
+    expect(actual.trim()).toBe(original.trim());
+  },
+);

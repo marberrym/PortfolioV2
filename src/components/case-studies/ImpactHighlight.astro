@@ -5,9 +5,10 @@ import Link from '../ui/Link.astro';
 interface Props {
   highlight: ImpactHighlight;
   href?: string;
+  compact?: boolean;
 }
 
-const { highlight, href } = Astro.props;
+const { highlight, href, compact } = Astro.props;
 const observedOn = highlight.observedOn;
 const monthOnly = observedOn?.length === 7;
 const observationLabel =
@@ -24,14 +25,26 @@ const label =
     : `${highlight.value}${highlight.kind === 'rollout-coverage' ? '%' : ''} ${highlight.label}`;
 ---
 
-<div class="rounded-lg border border-divider bg-panel p-stack">
-  <p class="text-lg font-semibold text-foreground">
-    {href ? <Link href={href}>{label}</Link> : label}
-  </p>
-  <p class="mt-2 text-muted">{highlight.qualifier}</p>
-  {observedOn && (
-    <time datetime={observedOn} class="mt-2 block text-sm text-muted">
-      {observationLabel}
-    </time>
-  )}
-</div>
+{compact ? (
+  <span>
+    <strong class="font-semibold text-foreground">{label}</strong> —{' '}
+    {highlight.qualifier}
+    {observedOn && (
+      <time datetime={observedOn} class="mt-1 block text-xs text-muted">
+        {observationLabel}
+      </time>
+    )}
+  </span>
+) : (
+  <div class="h-full rounded-lg border border-divider bg-panel p-stack">
+    <p class="text-lg font-semibold text-foreground">
+      {href ? <Link href={href}>{label}</Link> : label}
+    </p>
+    <p class="mt-2 text-muted">{highlight.qualifier}</p>
+    {observedOn && (
+      <time datetime={observedOn} class="mt-2 block text-sm text-muted">
+        {observationLabel}
+      </time>
+    )}
+  </div>
+)}

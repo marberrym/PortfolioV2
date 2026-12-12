@@ -112,3 +112,67 @@ test('orders case studies by work period and shows the latest three on Home', as
   await selected.getByRole('link', { name: 'View all case studies' }).click();
   await expect(page).toHaveURL(/\/work\/$/);
 });
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`keeps qualified highlights accessible from cards through details in ${colorScheme} mode`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.setViewportSize({
+      width: colorScheme === 'dark' ? 320 : 1280,
+      height: 800,
+    });
+    await page.goto('/');
+    const selected = page.getByRole('region', {
+      name: 'Selected case studies',
+    });
+    await expect(
+      selected.getByRole('link', { name: /6 legacy deletion paths/ }),
+    ).toHaveAccessibleName(/Consolidated into one audited operation/);
+    for (const [slug, label, second] of [
+      [
+        'consent-audit',
+        '6 legacy deletion paths',
+        'Live consent audit coverage',
+      ],
+      [
+        'shared-experimentation-infrastructure',
+        '7 product areas',
+        'Cross-team adoption',
+      ],
+      [
+        'multi-channel-subscription-architecture',
+        '3 channels',
+        'Architecture reuse',
+      ],
+      [
+        'ai-assisted-data-intelligence',
+        '100% of applicable users',
+        'Sustained adoption',
+      ],
+    ]) {
+      await page.goto('/work/');
+      const card = page.getByRole('link', { name: new RegExp(label) });
+      await expect(card).toHaveAttribute('href', `/work/${slug}/`);
+      await expect(card.getByText(label, { exact: true })).toBeVisible();
+      await card.press('Enter');
+      const highlights = page.getByRole('list', { name: 'Impact highlights' });
+      await expect(highlights.getByRole('listitem')).toHaveCount(2);
+      const heights = await highlights
+        .locator('li > div')
+        .evaluateAll((cards) =>
+          cards.map((card) => card.getBoundingClientRect().height),
+        );
+      expect(heights).toHaveLength(2);
+      expect(heights[0]).toBe(heights[1]);
+      await expect(highlights.getByText(label, { exact: true })).toBeVisible();
+      await expect(highlights.getByText(second, { exact: true })).toBeVisible();
+      await expect(highlights.getByRole('link')).toHaveCount(0);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    }
+  });
+}
