@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import portrait from '../../assets/portraits/matthew-marberry.png';
+import portrait from '../../assets/portraits/matthew-marberry-front-facing.webp';
 import { getVisibleSocialLinks } from '../../config/socials';
 import { profile } from '../../data/profile';
 import Link from '../ui/Link.astro';
@@ -52,18 +52,18 @@ const github = getVisibleSocialLinks().find(({ icon }) => icon === 'github');
       )}
     </div>
   </div>
-  <div class="portrait-frame overflow-hidden w-full max-w-sm rounded-md border border-divider md:max-w-none">
-    <Image
-      src={portrait}
-      alt={`Portrait of ${profile.name}`}
-      width={384}
-      widths={[216, 288, 384, 576, 768, 1152]}
-      sizes="(min-width: 64rem) 284px, (min-width: 48rem) calc(30vw - 1.5rem), (min-width: 27rem) 384px, calc(100vw - 3rem)"
-      format="webp"
-      loading="eager"
-      class="aspect-square w-full object-cover"
-    />
-  </div>
+  <Image
+    src={portrait}
+    alt={`Portrait of ${profile.name}`}
+    width={384}
+    widths={[216, 288, 384, 576, 640, 768, 896]}
+    sizes="(min-width: 64rem) 284px, (min-width: 48rem) calc(30vw - 1.5rem), (min-width: 27rem) 384px, calc(100vw - 3rem)"
+    format="webp"
+    quality={75}
+    loading="eager"
+    fetchpriority="high"
+    class="mx-auto h-auto w-full max-w-sm md:max-w-none"
+  />
 </section>
 
 <style>

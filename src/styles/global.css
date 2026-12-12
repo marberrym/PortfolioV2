@@ -47,6 +47,9 @@
   --color-border: light-dark(#cbd5e1, #344152);
   --color-focus: var(--color-accent);
   --color-logo: var(--color-text);
+  --color-portrait-center: light-dark(#fafafa, #52525b);
+  --color-portrait-midpoint: light-dark(#e4e4e7, #27272a);
+  --color-portrait-edge: light-dark(#a1a1aa, #18181b);
 }
 
 :root[data-theme='light'] {
@@ -60,14 +63,4 @@
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 4px;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .portrait-frame > img {
-    transition: scale 250ms ease-out;
-  }
-
-  .portrait-frame:hover > img {
-    scale: 1.035;
-  }
 }
