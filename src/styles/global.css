@@ -64,3 +64,35 @@
   outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }
+
+.portrait-studio {
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    var(--color-portrait-center) 0%,
+    var(--color-portrait-midpoint) 50%,
+    var(--color-portrait-edge) 100%
+  );
+}
+
+@media (hover: hover) {
+  .hero-primary-cta:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--color-accent) 86%,
+      var(--color-text)
+    );
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-portrait,
+  .portrait-studio > img {
+    transform-origin: center bottom;
+    transition: scale 250ms ease-out;
+  }
+
+  .hero-portrait:hover,
+  .portrait-studio:hover > img {
+    scale: 1.03;
+  }
+}

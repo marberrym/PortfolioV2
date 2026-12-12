@@ -33,7 +33,7 @@ const github = getVisibleSocialLinks().find(({ icon }) => icon === 'github');
       <Link
         href={`${base}contact/`}
         variant="plain"
-        class="primary-cta inline-flex min-h-9 items-center gap-2 rounded-md bg-action px-3 text-sm font-semibold text-action-text"
+        class="hero-primary-cta inline-flex min-h-9 items-center gap-2 rounded-md bg-action px-3 text-sm font-semibold text-action-text"
       >
         <span
           aria-hidden="true"
@@ -62,18 +62,6 @@ const github = getVisibleSocialLinks().find(({ icon }) => icon === 'github');
     quality={75}
     loading="eager"
     fetchpriority="high"
-    class="mx-auto h-auto w-full max-w-sm md:max-w-none"
+    class="hero-portrait mx-auto h-auto w-full max-w-sm md:max-w-none"
   />
 </section>
-
-<style>
-  @media (hover: hover) {
-    .primary-cta:hover {
-      background-color: color-mix(
-        in srgb,
-        var(--color-accent) 86%,
-        var(--color-text)
-      );
-    }
-  }
-</style>
