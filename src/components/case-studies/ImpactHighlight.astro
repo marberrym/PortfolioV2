@@ -29,6 +29,11 @@ const label =
   <span>
     <strong class="font-semibold text-foreground">{label}</strong> —{' '}
     {highlight.qualifier}
+    {observedOn && (
+      <time datetime={observedOn} class="mt-1 block text-xs text-muted">
+        {observationLabel}
+      </time>
+    )}
   </span>
 ) : (
   <div class="h-full rounded-lg border border-divider bg-panel p-stack">
